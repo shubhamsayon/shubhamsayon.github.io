@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sayo, the guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif;color:var(--ink,#0F172A);pointer-events:none">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="{{ bubbleStyle }}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--acc,#B93D12)">SAYO · YOUR GUIDE</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8">{{ tipLabel }}</span></div>
+<p style="margin:8px 0 12px;font-size:15px;line-height:1.5">{{ tip }}</p>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ hide }}" style="background:transparent;border:none;color:var(--muted2,#64748B);font:500 13px Inter,sans-serif;cursor:pointer;padding:6px 8px">Hide</button><button onClick="{{ next }}" style="background:var(--ink,#0F172A);color:var(--on-ink,#fff);border:none;border-radius:999px;font:600 13px Inter,sans-serif;cursor:pointer;padding:7px 12px">Next tip ›</button></div>
+</div>
+</sc-if>
+<button onClick="{{ toggle }}" aria-label="{{ btnLabel }}" style="{{ charStyle }}">
+<svg aria-hidden="true" width="96" height="112" viewBox="0 0 96 112">
+<ellipse cx="48" cy="106" rx="24" ry="4" fill="#0F172A" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"></animateTransform>
+<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#C9461A" stroke-width="7" stroke-linecap="round"></path>
+<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#E5531F"></path>
+<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#C9461A" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
+<rect x="31" y="22" width="34" height="9" rx="2" fill="#0F172A"></rect>
+<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#0F172A"></path>
+<path d="M78 20 v15" stroke="#0F172A" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#FFB497"></circle>
+<ellipse cx="38" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
+<ellipse cx="58" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
+<circle cx="{{ p1x }}" cy="{{ py }}" r="3.6" fill="#0F172A"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="{{ p2x }}" cy="{{ py }}" r="3.6" fill="#0F172A"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="29" cy="70" r="4" fill="#FF8A5C" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#FF8A5C" opacity=".7"></circle>
+<path d="M41 73 q7 7 14 0" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"></path>
+</g>
+</svg>
+</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","options":["home","work","academy","cert","projects","courses","about","journey"],"default":"home"},"$preview":{"width":360,"height":420}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { open: false, shown: false, i: 0, look: 0, hidden: false }; }
+  tips() {
+    const T = {
+      home: ['Hi, I’m Sayo! I’ll show you around Shubham’s portfolio.', 'Those numbers count up. Hover any card to see it lift.', 'Watch the jargon turn into plain English. That’s his job, live.', 'Try the checkpoint quiz. There are no wrong answers!'],
+      work: ['Two case studies, each written like a short lesson.', 'Click a card to start one. I’ll come along.'],
+      academy: ['This academy is live. The link is on the right.', 'Click a role in the learning map to highlight its path.', 'Every module ends the same way: watch, check, read, do.'],
+      cert: ['Watch certificates flow through version 1.', 'Click each stage to follow the decision.', 'Here’s how he scored the providers.'],
+      projects: ['Search or filter 13 Python projects.', 'Every card opens a full step-by-step tutorial.'],
+      courses: ['Hover a course to preview it. Click to open it.'],
+      journey: ['This is Shubham\u2019s story, told like a video. Press play and sit back.', 'Pause any time, or tap a year on the timeline to jump there.', 'Each chapter shows what he did, as a picture and a diagram.', 'Stay till the end. There\u2019s a thank-you waiting!'],
+      about: ['Meet Shubham. Scroll to follow his path.', 'Ready to talk? Email is the fastest way.']
+    };
+    return T[this.props.page] || T.home;
+  }
+  componentDidMount() {
+    this.t1 = setTimeout(() => { if (!this.state.hidden) this.setState({ open: true }); setTimeout(() => this.setState({ shown: true }), 30); }, 1200);
+    this.last = 0;
+    this.onScroll = () => {
+      const el = document.scrollingElement || document.documentElement;
+      const max = el.scrollHeight - window.innerHeight;
+      const f = max > 0 ? el.scrollTop / max : 0;
+      const n = this.tips().length;
+      const i = Math.min(n - 1, Math.floor(f * n));
+      const look = el.scrollTop > this.last ? 1 : -1;
+      this.last = el.scrollTop;
+      clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ look: 0 }), 600);
+      if (i !== this.state.i || look !== this.state.look) this.setState({ i, look });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    const T = this.tips(); const s = this.state;
+    const dy = s.look === 1 ? 2.5 : (s.look === -1 ? -2.5 : 0);
+    return {
+      open: s.open, tip: T[s.i], tipLabel: (s.i + 1) + '/' + T.length,
+      p1x: 39, p2x: 59, py: 57 + dy,
+      bubbleStyle: 'pointer-events:auto;width:280px;box-sizing:border-box;background:var(--surface,#fff);border:1.5px solid var(--ink,#0F172A);border-radius:16px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink,#0F172A);transition:opacity .35s ease, transform .35s ease;transform-origin:bottom right;' + (s.shown ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(8px) scale(.96)'),
+      charStyle: 'pointer-events:auto;background:transparent;border:none;padding:0;cursor:pointer;transition:transform .3s ease;transform:' + (s.open ? 'scale(1)' : 'scale(.72)') + ';transform-origin:bottom right',
+      btnLabel: s.open ? 'Sayo, your guide' : 'Sayo, your guide: show a tip',
+      next: () => this.setState({ i: (s.i + 1) % T.length }),
+      hide: () => this.setState({ open: false, shown: false, hidden: true }),
+      toggle: () => { if (s.open) { this.setState({ open: false, shown: false, hidden: true }); } else { this.setState({ open: true, hidden: false }); setTimeout(() => this.setState({ shown: true }), 30); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

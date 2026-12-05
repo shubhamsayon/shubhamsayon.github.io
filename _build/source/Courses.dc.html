@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Courses · Shubham Sayon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&amp;family=Caveat:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--ink)}a:hover{color:var(--acc)}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--line2);font-weight:500}
+.nav a:hover{background:#1E293B;color:#fff}
+.nav a.on{background:rgba(255,138,92,.13);color:#fff}
+.nav a.on svg{color:#FF8A5C}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.play{animation:pulse 2.4s ease-in-out infinite}
+</style>
+</helmet>
+<div style="{{ themeVars }}"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
+
+<aside style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;flex:1 1 240px;max-width:300px;background:var(--ink);color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="Main.dc.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><span style="width:40px;height:40px;border-radius:12px;background:#E5531F;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"></path></svg></span><span><span style="display:block;font-family:Fraunces,serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#94A3B8">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
+<nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
+<a href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Work.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3"></path></svg>Work<span style="margin-left:auto;font-size:12px;opacity:.7">2</span></a>
+<a href="Projects.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4"></path></svg>Projects<span style="margin-left:auto;font-size:12px;opacity:.7">14</span></a>
+<a class="on" href="Courses.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>Courses<span style="margin-left:auto;font-size:12px;opacity:.7">7</span></a>
+<a href="About.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>About &amp; contact</a>
+<a href="Journey.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"></path></svg>Know my Journey</a>
+</nav>
+<a href="#resume" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<div style="background:#1E293B;border-radius:14px;padding:16px">
+<div style="font-size:13px;color:#94A3B8">Your progress</div>
+<div style="height:6px;background:var(--body);border-radius:9px;margin:10px 0 8px"><div style="width:80%;height:6px;background:#E5531F;border-radius:9px"></div></div>
+<div style="font-size:13px">4 of 5 sections explored</div>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--muted2)"><a href="Main.dc.html" style="color:var(--muted2);text-decoration:none">HOME</a> · COURSES</div>
+<h1 style="font-family:Fraunces,serif;font-weight:600;font-size:52px;line-height:1.08;margin:24px 0 0">Courses</h1>
+<p style="font-size:18px;line-height:1.6;color:var(--muted);margin:16px 0 0;max-width:660px">Video courses, playlists and collections I've created. Pick one to preview it.</p>
+
+<section aria-label="Course player" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:3 1 520px;min-width:0;background:var(--surface);border-radius:22px;overflow:hidden">
+<a href="{{ url }}" aria-label="Open {{ title }}" style="{{ cover }}">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;opacity:.85">{{ kicker }}</span>
+<span style="font-family:Fraunces,serif;font-size:40px;font-weight:600;line-height:1.1;max-width:520px">{{ title }}</span>
+<span class="play" aria-hidden="true" style="width:58px;height:58px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#E5531F"></path></svg></span>
+</a>
+<div style="padding:26px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="2"><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">{{ c.t }}</span></sc-for></div>
+<p style="margin:16px 0 0;font-size:17px;line-height:1.7;color:var(--body)">{{ desc }}</p>
+<a href="{{ url }}" style="display:inline-block;margin-top:20px;background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">{{ cta }} ↗</a>
+</div>
+</div>
+<div style="flex:1 1 280px;min-width:0;background:var(--surface);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px">
+<div style="font-weight:600;padding:8px 10px">All courses · 7 <span style="font-weight:400;color:var(--muted2);font-size:13px">· hover to preview, click to open</span></div>
+<sc-for list="{{ list }}" as="it" hint-placeholder-count="7">
+<a href="{{ it.url }}" onMouseEnter="{{ it.pick }}" onFocus="{{ it.pick }}" style="{{ it.style }}"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94A3B8">0{{ it.n }}</span><span style="flex-grow:1;text-align:left">{{ it.name }}</span><span style="font-size:12px;color:var(--muted2)">{{ it.plat }} ↗</span></a>
+</sc-for>
+</div>
+</section>
+<footer id="resume" style="margin-top:36px;color:var(--muted2);font-size:14px">© 2026 Shubham Sayon</footer>
+<dc-import name="Guide" page="courses" hint-size="1px,1px"></dc-import>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  getTheme() { if (this.state && this.state.theme) return this.state.theme; if (this._t === undefined) { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {} if (!t) { try { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; } } this._t = t; } return this._t; }
+  themeVals() { const d = this.getTheme() === 'dark'; return { themeVars: d ? '--bg:#0B1120;--surface:#141D2F;--ink:#E8EDF5;--on-ink:#0B1120;--muted:#A6B3C7;--muted2:#8D9BB1;--body:#CBD5E1;--chip:#1C2740;--chip2:#18223A;--line:#26324A;--line2:#34425C;--tint:#2B1B14;--acc:#FF8A5C' : '--bg:#EEF2F6;--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12', themeLabel: d ? 'Light mode' : 'Dark mode', themeIcon: d ? '\u2600' : '\u263E', isDark: d ? 'true' : 'false', knobIcon: d ? '\u263E' : '\u2600', switchStyle: 'flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:' + (d ? '#E5531F' : '#334155'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0F172A;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:' + (d ? '23px' : '3px'), toggleTheme: () => { const n = d ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', n); } catch (e) {} this.setState({ theme: n }); } }; }
+  constructor(p){ super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const Y = 'https://youtube.com/playlist?list=';
+    const C = [
+      ['The Complete Guide to PyCharm', 'Leanpub', 'Video course · ~90 min', 'A beginner-to-expert video course on the PyCharm IDE, from setup to the features that make you faster every day.', 'https://leanpub.com/c/thecompleteguidetopycharm', 'View on Leanpub', '#E5531F'],
+      ['Mastering PyCharm', 'YouTube', '9 videos', 'A 9-video series on working faster in PyCharm, the Python IDE: short, focused walkthroughs you can follow along with in your own editor.', Y + 'PLwea-2t2y09HENcF-YZovvLo8SrmF12kr', 'Watch on YouTube', '#0F172A'],
+      ['Web Scraping with Beautiful Soup', 'YouTube', '19 videos', 'A 19-video course on pulling data from web pages with Python and Beautiful Soup, built up one step at a time so beginners can follow.', Y + 'PLwea-2t2y09Hn3hMZWhVdNU280byKyAmI', 'Watch on YouTube', '#1D4E89'],
+      ['Coding Interview', 'YouTube', '11 videos', 'Eleven coding-interview problems solved in Python, with the thinking explained out loud so you learn the approach, not just the answer.', Y + 'PLwea-2t2y09E31vJipTY7q2w3PwXbMIce', 'Watch on YouTube', '#2F6B2F'],
+      ['Frequently Asked Questions', 'YouTube', '61 videos', '61 short answers to the Python questions people search for most. Each video takes one question and gets straight to a working answer.', Y + 'PLwea-2t2y09Fw9kjzbRojHqpn4g7vgDvd', 'Watch on YouTube', '#6B3FA0'],
+      ['DNCSolution Academy', 'PossibleNOW', 'Product academy · 10 modules', 'The customer training hub I architected and own: three role-based learning paths, video lessons and a quiz at the end of every module.', 'https://developer.possiblenow.com/hub/dncacademy', 'See the academy', '#B93D12'],
+      ['~290 Python tutorials', 'Finxter', 'Written tutorials', 'Three years of Python tutorials on Finxter, from language fundamentals to build-along automation and scraping projects.', 'https://blog.finxter.com/author/shubham/', 'Read on Finxter', '#334155']
+    ];
+    const c = C[this.state.sel];
+    return { ...this.themeVals(),
+      kicker: c[1].toUpperCase() + ' · ' + c[2].toUpperCase(),
+      title: c[0], desc: c[3], url: c[4], cta: c[5],
+      chips: [{ t: c[1] }, { t: c[2] }],
+      cover: 'min-height:300px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:#fff;background:' + c[6] + ';background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.2px);background-size:22px 22px;text-decoration:none',
+      list: C.map((x, i) => ({ n: i + 1, name: x[0], plat: x[1], url: x[4], pick: () => this.setState({ sel: i }),
+        style: 'display:flex;gap:12px;align-items:center;box-sizing:border-box;width:100%;padding:13px 12px;border-radius:12px;text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);border:1.5px solid ' + (i === this.state.sel ? '#E5531F;background:var(--tint)' : 'transparent;background:var(--chip2)') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · Shubham Sayon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&amp;family=Caveat:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--ink)}a:hover{color:var(--acc)}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--line2);font-weight:500}
+.nav a:hover{background:#1E293B;color:#fff}
+.nav a.on{background:rgba(255,138,92,.13);color:#fff}
+.nav a.on svg{color:#FF8A5C}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.up{animation:up .8s ease both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 1.4s ease-in-out infinite alternate}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ln{transform-box:fill-box;transform-origin:left;animation:wipe 1.3s ease-in-out infinite alternate}
+@keyframes travel{from{left:0}to{left:calc(100% - 14px)}}
+.dot{animation:travel 5s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}.draw{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="{{ themeVars }}"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
+
+<aside style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;flex:1 1 240px;max-width:300px;background:var(--ink);color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="Main.dc.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><span style="width:40px;height:40px;border-radius:12px;background:#E5531F;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"></path></svg></span><span><span style="display:block;font-family:Fraunces,serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#94A3B8">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
+<nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
+<a class="on" href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Work.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3"></path></svg>Work<span style="margin-left:auto;font-size:12px;opacity:.7">2</span></a>
+<a href="Projects.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4"></path></svg>Projects<span style="margin-left:auto;font-size:12px;opacity:.7">14</span></a>
+<a href="Courses.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>Courses<span style="margin-left:auto;font-size:12px;opacity:.7">7</span></a>
+<a href="About.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>About &amp; contact</a>
+<a href="Journey.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"></path></svg>Know my Journey</a>
+</nav>
+<a href="#resume" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<div style="background:#1E293B;border-radius:14px;padding:16px">
+<div style="font-size:13px;color:#94A3B8">Your progress</div>
+<div style="height:6px;background:var(--body);border-radius:9px;margin:10px 0 8px"><div style="width:20%;height:6px;background:#E5531F;border-radius:9px"></div></div>
+<div style="font-size:13px">1 of 5 sections explored</div>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--muted2)">HOME · INTRODUCTION</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#resume" style="border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px">Resume ↓</a><a href="mailto:shubhamsayon@gmail.com" style="background:var(--ink);color:var(--on-ink);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px">Say hello</a></div>
+</div>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px">
+<div style="flex:1 1 440px;min-width:0">
+<div class="up" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--acc)">DEVELOPER EDUCATION · PRODUCT ENABLEMENT</div>
+<h1 class="up" style="animation-delay:.12s;font-family:Fraunces,serif;font-weight:600;font-size:54px;line-height:1.06;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#E5531F" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
+<p class="up" style="animation-delay:.24s;font-size:18px;line-height:1.6;color:var(--muted);margin:24px 0 0;max-width:520px">Tutorials, courses, video and docs that people actually finish.</p>
+<div class="up" style="animation-delay:.36s;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a href="Work.dc.html" style="background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See my work →</a><a href="Projects.dc.html" style="border:1.5px solid var(--ink);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">Browse projects</a></div>
+</div>
+
+<div class="up" style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;animation-delay:.2s;flex:1 1 420px;min-width:0;background:#111827;border-radius:22px;padding:28px;box-sizing:border-box" role="img" aria-label="Animation: a tangled scribble becomes clear lines, then rising adoption bars">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#FF8A5C">WHAT I DO, IN THREE FRAMES</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:20px">
+<div style="flex:1;aspect-ratio:1;border:1.5px solid var(--muted);border-radius:14px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:78%"><path class="draw" d="M20 70 c6-40 40-30 26-6 s-36-10-6-46 s40 18 22 34 s-40-6-14-34 s46 4 30 36 s-50 10-34-28 s52-16 44 22 s-26 30-50 6" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"></path></svg></div>
+<svg aria-hidden="true" class="pulse" width="22" height="16" viewBox="0 0 22 16"><path d="M1 8h17M12 2l7 6-7 6" fill="none" stroke="#E5531F" stroke-width="2.5" stroke-linecap="round"></path></svg>
+<div style="flex:1;aspect-ratio:1;border:1.5px solid var(--muted);border-radius:14px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:70%"><rect class="ln" x="15" y="24" width="70" height="7" rx="3" fill="#F8FAFC"></rect><rect class="ln" x="15" y="42" width="56" height="7" rx="3" fill="#F8FAFC" style="animation-delay:.2s"></rect><rect class="ln" x="15" y="60" width="64" height="7" rx="3" fill="#F8FAFC" style="animation-delay:.4s"></rect><rect class="ln" x="15" y="78" width="40" height="7" rx="3" fill="#F8FAFC" style="animation-delay:.6s"></rect></svg></div>
+<svg aria-hidden="true" class="pulse" width="22" height="16" viewBox="0 0 22 16" style="animation-delay:.4s"><path d="M1 8h17M12 2l7 6-7 6" fill="none" stroke="#E5531F" stroke-width="2.5" stroke-linecap="round"></path></svg>
+<div style="flex:1;aspect-ratio:1;border:1.5px solid #E5531F;border-radius:14px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:70%"><rect class="bar" x="14" y="62" width="12" height="26" rx="2" fill="#E5531F"></rect><rect class="bar" x="34" y="46" width="12" height="42" rx="2" fill="#E5531F" style="animation-delay:.15s"></rect><rect class="bar" x="54" y="30" width="12" height="58" rx="2" fill="#E5531F" style="animation-delay:.3s"></rect><rect class="bar" x="74" y="12" width="12" height="76" rx="2" fill="#E5531F" style="animation-delay:.45s"></rect></svg></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:12px;font-family:Caveat,cursive;font-size:24px;color:var(--line2)"><span style="flex:1;text-align:center">complex</span><span style="width:22px"></span><span style="flex:1;text-align:center">clear</span><span style="width:22px"></span><span style="flex:1;text-align:center;color:#FF8A5C">adopted</span></div>
+</div>
+</section>
+
+<section ref="{{ statsRef }}" aria-label="Numbers" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px">
+<div class="card" style="flex:1 1 200px;background:var(--surface);border-radius:18px;padding:22px"><div style="font-family:Fraunces,serif;font-size:46px;font-weight:600;font-variant-numeric:tabular-nums">{{ n1 }}</div><div style="color:var(--muted)">modules in a product academy I built</div><div style="height:6px;background:var(--chip);border-radius:9px;margin-top:14px"><div style="{{ b1 }}"></div></div></div>
+<div class="card" style="flex:1 1 200px;background:var(--surface);border-radius:18px;padding:22px"><div style="font-family:Fraunces,serif;font-size:46px;font-weight:600;font-variant-numeric:tabular-nums">~{{ n2 }}</div><div style="color:var(--muted)">Python tutorials published</div><div style="height:6px;background:var(--chip);border-radius:9px;margin-top:14px"><div style="{{ b2 }}"></div></div></div>
+<div class="card" style="flex:1 1 200px;background:var(--surface);border-radius:18px;padding:22px"><div style="font-family:Fraunces,serif;font-size:46px;font-weight:600;font-variant-numeric:tabular-nums">{{ n3 }}%</div><div style="color:var(--muted)">less time per training video with AI</div><div style="height:6px;background:var(--chip);border-radius:9px;margin-top:14px"><div style="{{ b3 }}"></div></div></div>
+</section>
+
+<section aria-label="How I work" style="margin-top:32px;background:var(--surface);border-radius:22px;padding:30px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--acc)">HOW I WORK</div>
+<h2 style="font-family:Fraunces,serif;font-size:30px;margin:8px 0 24px">From product to adoption, in five steps</h2>
+<div class="steps5" style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+<div style="flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="float" style="width:58px;height:58px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B93D12" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span><b>Understand</b><span style="color:var(--muted2);font-size:14px">the product</span></div>
+<div style="flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="float" style="animation-delay:.4s;width:58px;height:58px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B93D12" stroke-width="2"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c1-3 3-5 6-5s5 2 6 5M15 15c3 0 5 2 6 5"></path></svg></span><b>Map</b><span style="color:var(--muted2);font-size:14px">who learns what</span></div>
+<div style="flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="float" style="animation-delay:.8s;width:58px;height:58px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B93D12" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"></path></svg></span><b>Design</b><span style="color:var(--muted2);font-size:14px">learning paths</span></div>
+<div style="flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="float" style="animation-delay:1.2s;width:58px;height:58px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B93D12" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg></span><b>Teach</b><span style="color:var(--muted2);font-size:14px">video, docs, quizzes</span></div>
+<div style="flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="float" style="animation-delay:1.6s;width:58px;height:58px;border-radius:16px;background:#E5531F;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12l5 5 9-11"></path></svg></span><b>Measure</b><span style="color:var(--muted2);font-size:14px">real adoption</span></div>
+</div>
+<div style="position:relative;height:14px;margin-top:22px" aria-hidden="true"><div style="position:absolute;left:0;right:0;top:6px;border-top:2px dashed #FFD2BF"></div><div class="dot" style="position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:#E5531F"></div></div>
+</section>
+
+<section aria-label="Make it plain" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;flex:2 1 420px;min-width:0;background:#111827;color:var(--chip2);border-radius:22px;padding:30px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#FF8A5C">MY JOB, LIVE · {{ modeLabel }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94A3B8">{{ pairLabel }}</span></div>
+<p style="{{ textStyle }}">{{ shownText }}</p>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button onClick="{{ toggle }}" style="background:#E5531F;color:#fff;border:none;border-radius:999px;padding:11px 18px;font:600 15px Inter,sans-serif;cursor:pointer">{{ toggleLabel }}</button><button onClick="{{ nextPair }}" style="background:transparent;color:var(--chip2);border:1.5px solid var(--muted2);border-radius:999px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer">Next example</button></div>
+</div>
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<a class="card" href="Work.dc.html" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Fraunces,serif;font-size:34px;font-weight:600;color:#E5531F">2</span><span><b>Case studies</b><br><span style="color:var(--muted2);font-size:14px">Academy · Build vs buy</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="Projects.dc.html" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Fraunces,serif;font-size:34px;font-weight:600;color:#E5531F">13</span><span><b>Python projects</b><br><span style="color:var(--muted2);font-size:14px">+1 coming soon</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="Courses.dc.html" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Fraunces,serif;font-size:34px;font-weight:600;color:#E5531F">7</span><span><b>Courses</b><br><span style="color:var(--muted2);font-size:14px">PyCharm · Scraping · more</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+</div>
+</section>
+
+<section aria-label="Checkpoint quiz" style="margin-top:28px;background:var(--surface);border-radius:22px;padding:30px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--acc)">CHECKPOINT · {{ quizLabel }}</span><span style="display:flex;gap:6px"><sc-for list="{{ qdots }}" as="d" hint-placeholder-count="3"><span style="{{ d.style }}"></span></sc-for></span></div>
+<sc-if value="{{ quizOn }}" hint-placeholder-val="{{ true }}">
+<h2 style="font-family:Fraunces,serif;font-weight:500;font-size:26px;margin:12px 0 16px">{{ question }}</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ options }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div>
+<sc-if value="{{ showReply }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px"><span style="font-family:Caveat,cursive;font-size:25px;color:var(--acc)">{{ reply }}</span><button onClick="{{ nextQ }}" style="background:var(--ink);color:var(--on-ink);border:none;border-radius:999px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer">Continue →</button></div></sc-if>
+</sc-if>
+<sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}"><h2 style="font-family:Fraunces,serif;font-weight:500;font-size:26px;margin:12px 0 14px">Checkpoint passed. Sounds like we'd have plenty to talk about.</h2><a href="mailto:shubhamsayon@gmail.com" style="background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;display:inline-block">Say hello →</a></sc-if>
+</section>
+<footer id="resume" style="margin-top:32px;color:var(--muted2);font-size:14px">© 2026 Shubham Sayon · Built by me, with AI as my pair programmer.</footer>
+<dc-import name="Guide" page="home" hint-size="1px,1px"></dc-import>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  getTheme() { if (this.state && this.state.theme) return this.state.theme; if (this._t === undefined) { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {} if (!t) { try { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; } } this._t = t; } return this._t; }
+  themeVals() { const d = this.getTheme() === 'dark'; return { themeVars: d ? '--bg:#0B1120;--surface:#141D2F;--ink:#E8EDF5;--on-ink:#0B1120;--muted:#A6B3C7;--muted2:#8D9BB1;--body:#CBD5E1;--chip:#1C2740;--chip2:#18223A;--line:#26324A;--line2:#34425C;--tint:#2B1B14;--acc:#FF8A5C' : '--bg:#EEF2F6;--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12', themeLabel: d ? 'Light mode' : 'Dark mode', themeIcon: d ? '\u2600' : '\u263E', isDark: d ? 'true' : 'false', knobIcon: d ? '\u263E' : '\u2600', switchStyle: 'flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:' + (d ? '#E5531F' : '#334155'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0F172A;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:' + (d ? '23px' : '3px'), toggleTheme: () => { const n = d ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', n); } catch (e) {} this.setState({ theme: n }); } }; }
+  constructor(p){ super(p); this.state = { t: 0, plain: false, pair: 0, auto: true, q: 0, picked: null }; }
+  componentDidMount() {
+    this.runCount = () => {
+      cancelAnimationFrame(this.raf); const start = performance.now(); const dur = 2200;
+      const step = (now) => { const t = Math.min(1, (now - start) / dur); this.setState({ t }); if (t < 1) this.raf = requestAnimationFrame(step); };
+      this.setState({ t: 0 }); this.raf = requestAnimationFrame(step);
+    };
+    try {
+      this.io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && !this.seen) { this.seen = true; this.runCount(); } if (!e.isIntersecting && this.seen && this.state.t >= 1) { this.seen = false; } }); }, { threshold: 0.15 });
+      if (this.statsEl) this.io.observe(this.statsEl); else this.runCount();
+    } catch (e) { this.runCount(); }
+    this.cycle = setInterval(() => { if (!this.state.auto) return; const s = this.state; this.setState(s.plain ? { plain: false, pair: (s.pair + 1) % 3 } : { plain: true }); }, 3200);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.cycle); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const P = [
+      ['Configure suppression logic across heterogeneous list-ingestion workflows to enforce multi-jurisdictional calling compliance.', 'Upload your call list. We remove the numbers you’re not allowed to call.'],
+      ['Instantiate a comprehension over an iterable to conditionally filter heterogeneous collections.', 'Keep only the items you want, in one line of Python.'],
+      ['Ground model outputs via retrieval-augmented generation over vector-embedded corpora.', 'Give the AI your documents, so its answers come from them.']
+    ];
+    const Q = [
+      ['Where do new users get stuck with your product?', [['Getting started','That’s where most learners quit. I design first wins.'],['Beyond the basics','A learning-path problem. I build role-based tracks.'],['Not sure','Then that’s the first thing worth finding out.']]],
+      ['How do your users prefer to learn?', [['Docs','Good docs are a product.'],['Video','Short video is my favourite format.'],['Both','Same here. One source, many formats.']]],
+      ['Who needs to understand your product?', [['Developers','I’ve taught developers for years.'],['Business users','I turn workflows into plain steps.'],['Both','My favourite kind of challenge.']]]
+    ];
+    const s = this.state;
+    const e = 1 - Math.pow(1 - s.t, 3);
+    const bar = (w) => 'height:6px;border-radius:9px;background:#E5531F;width:' + Math.round(w * e) + '%';
+    const done = s.q >= Q.length;
+    const cq = done ? Q[0] : Q[s.q];
+    const ob = 'border-radius:999px;padding:11px 18px;font:500 15px Inter,sans-serif;cursor:pointer;';
+    return { ...this.themeVals(), statsRef: (el) => { this.statsEl = el; },
+      n1: Math.round(10 * e), n2: Math.round(290 * e), n3: Math.round(50 * e),
+      b1: bar(70), b2: bar(95), b3: bar(50),
+      shownText: s.plain ? P[s.pair][1] : P[s.pair][0],
+      modeLabel: s.plain ? 'PLAIN ENGLISH' : 'JARGON',
+      pairLabel: (s.pair + 1) + ' / 3',
+      textStyle: s.plain ? 'margin:18px 0 0;font-family:Fraunces,serif;font-size:30px;line-height:1.3;color:var(--chip2);min-height:120px' : 'margin:18px 0 0;font-size:19px;line-height:1.6;color:#94A3B8;text-decoration:line-through;text-decoration-color:#E5531F;min-height:120px',
+      toggleLabel: s.plain ? 'Show the jargon' : 'Translate it',
+      toggle: () => this.setState({ plain: !s.plain, auto: false }),
+      nextPair: () => this.setState({ pair: (s.pair + 1) % 3, plain: false, auto: false }),
+      quizOn: !done, quizDone: done, quizLabel: done ? 'COMPLETE' : 'QUESTION ' + (s.q + 1) + ' OF 3',
+      qdots: Q.map((x, i) => ({ style: 'width:22px;height:6px;border-radius:6px;background:' + (i < s.q || done ? '#E5531F' : (i === s.q ? '#FFB497' : '#E2E8F0')) })),
+      question: cq[0],
+      options: cq[1].map((o, i) => ({ label: o[0], pick: () => this.setState({ picked: i }),
+        style: ob + (s.picked === i ? 'background:var(--ink);color:var(--on-ink);border:1.5px solid var(--ink)' : 'background:var(--surface);color:var(--ink);border:1.5px solid var(--line2)') })),
+      showReply: s.picked !== null, reply: s.picked !== null ? cq[1][s.picked][1] : '',
+      nextQ: () => this.setState({ q: s.q + 1, picked: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

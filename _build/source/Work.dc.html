@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work · Shubham Sayon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&amp;family=Caveat:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--ink)}a:hover{color:var(--acc)}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--line2);font-weight:500}
+.nav a:hover{background:#1E293B;color:#fff}
+.nav a.on{background:rgba(255,138,92,.13);color:#fff}
+.nav a.on svg{color:#FF8A5C}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+</style>
+</helmet>
+<div style="{{ themeVars }}"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
+
+<aside style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;flex:1 1 240px;max-width:300px;background:var(--ink);color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="Main.dc.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><span style="width:40px;height:40px;border-radius:12px;background:#E5531F;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"></path></svg></span><span><span style="display:block;font-family:Fraunces,serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#94A3B8">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
+<nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
+<a href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path></svg>Home</a>
+<a class="on" href="Work.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3"></path></svg>Work<span style="margin-left:auto;font-size:12px;opacity:.7">2</span></a>
+<a href="Projects.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4"></path></svg>Projects<span style="margin-left:auto;font-size:12px;opacity:.7">14</span></a>
+<a href="Courses.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>Courses<span style="margin-left:auto;font-size:12px;opacity:.7">7</span></a>
+<a href="About.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>About &amp; contact</a>
+<a href="Journey.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"></path></svg>Know my Journey</a>
+</nav>
+<a href="#resume" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#E5531F;color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<div style="background:#1E293B;border-radius:14px;padding:16px">
+<div style="font-size:13px;color:#94A3B8">Your progress</div>
+<div style="height:6px;background:var(--body);border-radius:9px;margin:10px 0 8px"><div style="width:40%;height:6px;background:#E5531F;border-radius:9px"></div></div>
+<div style="font-size:13px">2 of 5 sections explored</div>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--muted2)"><a href="Main.dc.html" style="color:var(--muted2);text-decoration:none">HOME</a> · WORK</div>
+<h1 style="font-family:Fraunces,serif;font-weight:600;font-size:52px;line-height:1.08;margin:24px 0 0">Work</h1>
+<p style="font-size:18px;line-height:1.6;color:var(--muted);margin:16px 0 0;max-width:640px">Two case studies, each written like a short lesson: the problem, what I built, the decisions and what I learned.</p>
+
+<div style="display:flex;flex-direction:column;gap:22px;margin-top:36px">
+<a class="card" href="CaseAcademy.dc.html" style="text-decoration:none;background:var(--surface);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<div style="--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12;flex:1 1 300px;min-height:220px;background:#111827;border-radius:16px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px" aria-hidden="true">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#FF8A5C;letter-spacing:.12em">LEARNING PATHS</div>
+<div style="display:flex;gap:8px"><span style="flex:1;background:#1F2937;color:var(--chip2);border-radius:8px;padding:10px;font-size:13px">Agents</span><span style="flex:1;background:#1F2937;color:var(--chip2);border-radius:8px;padding:10px;font-size:13px">Admins</span><span style="flex:1;background:#E5531F;color:#fff;border-radius:8px;padding:10px;font-size:13px">Managers</span></div>
+<div style="height:8px;background:#374151;border-radius:9px;margin-top:6px"><div style="width:70%;height:8px;background:#E5531F;border-radius:9px"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><span style="border:1px solid var(--muted);color:var(--line2);border-radius:999px;padding:5px 10px;font-size:12px">Video lessons</span><span style="border:1px solid var(--muted);color:var(--line2);border-radius:999px;padding:5px 10px;font-size:12px">Quizzes</span><span style="border:1px solid var(--muted);color:var(--line2);border-radius:999px;padding:5px 10px;font-size:12px">Linked docs</span></div>
+</div>
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted2)">CASE STUDY 01 · 4 MIN READ</span>
+<span style="font-family:Fraunces,serif;font-size:32px;font-weight:600;line-height:1.15">Building a product academy from zero</span>
+<span style="color:var(--muted);font-size:17px;line-height:1.6">A multi-module customer training hub with three role-based learning paths, built and owned end to end, now used in sales demos and onboarding.</span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">Architect &amp; owner</span><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">Learning design</span><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">AI video</span></span>
+<span style="color:var(--acc);font-weight:600;margin-top:6px">Start case study →</span>
+</div>
+</a>
+
+<a class="card" href="CaseCert.dc.html" style="text-decoration:none;background:var(--surface);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<div style="flex:1 1 300px;min-height:220px;background:var(--tint);border-radius:16px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:12px" aria-hidden="true">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px">Quiz passed</span><span style="color:#E5531F;font-weight:700">→</span><span style="background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px">Automation</span><span style="color:#E5531F;font-weight:700">→</span><span style="background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px">Certificate</span></div>
+<div style="display:flex;gap:10px;align-items:center"><span style="font-family:Caveat,cursive;font-size:26px;color:var(--acc)">build</span><span style="flex:1;border-top:2px dashed #E5531F"></span><span style="font-family:Caveat,cursive;font-size:26px;color:var(--acc)">or buy?</span></div>
+</div>
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted2)">CASE STUDY 02 · 3 MIN READ</span>
+<span style="font-family:Fraunces,serif;font-size:32px;font-weight:600;line-height:1.15">Build vs buy: automating course certificates</span>
+<span style="color:var(--muted);font-size:17px;line-height:1.6">I built a working certificate pipeline. Then I learned why the best solution isn't always the one you built.</span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">Prototyping</span><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">No-code automation</span><span style="background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px">Vendor evaluation</span></span>
+<span style="color:var(--acc);font-weight:600;margin-top:6px">Start case study →</span>
+</div>
+</a>
+
+<div style="border:1.5px dashed #94A3B8;border-radius:22px;padding:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<svg role="img" aria-label="Locked" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<div style="flex:1 1 300px"><div style="font-weight:600;font-size:18px">Client work I don't publish</div><div style="color:var(--muted);margin-top:4px;line-height:1.5">Much of my work is confidential to the clients I do it for, so it isn't shown here. I'm happy to talk about how I approach problems like these.</div></div>
+<a href="mailto:shubhamsayon@gmail.com" style="border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;text-decoration:none;font-weight:600">Let's talk →</a>
+</div>
+</div>
+<footer id="resume" style="margin-top:36px;color:var(--muted2);font-size:14px">© 2026 Shubham Sayon · Built by me, with AI as my pair programmer.</footer>
+<dc-import name="Guide" page="work" hint-size="1px,1px"></dc-import>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  getTheme() { if (this.state && this.state.theme) return this.state.theme; if (this._t === undefined) { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {} if (!t) { try { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; } } this._t = t; } return this._t; }
+  themeVals() { const d = this.getTheme() === 'dark'; return { themeVars: d ? '--bg:#0B1120;--surface:#141D2F;--ink:#E8EDF5;--on-ink:#0B1120;--muted:#A6B3C7;--muted2:#8D9BB1;--body:#CBD5E1;--chip:#1C2740;--chip2:#18223A;--line:#26324A;--line2:#34425C;--tint:#2B1B14;--acc:#FF8A5C' : '--bg:#EEF2F6;--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#64748B;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12', themeLabel: d ? 'Light mode' : 'Dark mode', themeIcon: d ? '\u2600' : '\u263E', isDark: d ? 'true' : 'false', knobIcon: d ? '\u263E' : '\u2600', switchStyle: 'flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:' + (d ? '#E5531F' : '#334155'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0F172A;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:' + (d ? '23px' : '3px'), toggleTheme: () => { const n = d ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', n); } catch (e) {} this.setState({ theme: n }); } }; }
+  renderVals() { return { ...this.themeVals() }; }
+}
+</script>
+</body>
+</html>
