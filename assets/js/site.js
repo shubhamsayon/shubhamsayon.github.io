@@ -100,7 +100,7 @@
     var type = el.getAttribute('data-rn') || 'underline';
     window.RoughNotation.annotate(el, {
       type: type,
-      color: type === 'highlight' ? 'rgba(46,138,163,.22)' : '#16809C',
+      color: type === 'highlight' ? (document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(244,160,122,.3)' : 'rgba(250,176,140,.5)') : '#F29A72',
       strokeWidth: type === 'highlight' ? 1 : 2.5,
       padding: type === 'circle' ? 8 : 3,
       iterations: 2,
@@ -111,7 +111,7 @@
   }
 
   var THEMES = {
-    light: '--bg:#fff;--surface:#F1F7F9;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468',
+    light: '--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82',
     dark: '--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2'
   };
   function syncTheme() {

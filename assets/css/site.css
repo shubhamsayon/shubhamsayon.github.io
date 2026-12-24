@@ -4,11 +4,11 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 main { overflow-x: clip; }
 img, video { max-width: 100%; display: block; }
-::selection { background: rgba(46, 138, 163, .25); }
+::selection { background: rgba(250,176,140,.5); }
 
 /* Keyboard focus that is easy to see on light and dark backgrounds */
 a:focus-visible, button:focus-visible {
-  outline: 3px solid #16809C;
+  outline: 3px solid #2E93AE;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -16,7 +16,7 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link for keyboard and screen-reader users */
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: #0B2A35; color: #fff; padding: 10px 14px; border-radius: 8px;
+  background: #18343F; color: #fff; padding: 10px 14px; border-radius: 8px;
   font: 600 14px 'Open Sans', system-ui, sans-serif; text-decoration: none;
 }
 .skip:focus { top: 12px; }
@@ -109,3 +109,6 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
   html { scroll-behavior: auto; }
   .js main > section { opacity: 1; transform: none; transition: none; }
 }
+
+/* Dark mode: the blue panels go deeper, so they don't glare */
+[data-theme=dark] aside, [data-theme=dark] [style*="background:#1F6E86"], [data-theme=dark] [style*="background: rgb(31, 110, 134)"] { background: #124A5C !important; }

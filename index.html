@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8MqefEbW9DrgFsqGKMa5Ly39JVFGZbnnGkD8Pl/oRg=' 'sha256-5pYeHheEm1OXO1sc1ttG2nVBPs1QRmk1Gsw/ZYp5df4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-A7vGpzkaSkf+X7JMuhqEEc64kSBPRWeZ/6nkp52sg7Q=' 'sha256-5pYeHheEm1OXO1sc1ttG2nVBPs1QRmk1Gsw/ZYp5df4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Shubham Sayon · Developer Education &amp; DevRel</title>
 <meta name="description" content="Developer educator focused on product enablement. I make complex products easy to learn and adopt, through tutorials, courses, video and docs.">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shubham Sayon, Developer Educator: making complex products easy to learn and adopt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A4557">
+<meta name="theme-color" content="#1F6E86">
 <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,12 +29,12 @@
 <style>
 body{margin:0;background:var(--bg)}
 a{color:var(--ink)}a:hover{color:var(--acc)}
-.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--line2);font-weight:500}
-.nav a:hover{background:#0D5166;color:#fff}
-.nav a.on{background:rgba(255,255,255,.13);color:#fff}
-.nav a.on svg{color:#8FD3E2}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:#EAF5F8;font-weight:500}
+.nav a:hover{background:#2A7C95;color:#fff}
+.nav a.on{background:#FFD9C5;color:#18343F}
+.nav a.on svg{color:#1F6E86}
 .card{transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(8,61,79,.12)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,89,110,.12)}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .up{animation:up .8s ease both}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -54,7 +54,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 .frames{flex:1 1 360px;min-width:0;text-align:center}
 #frames3d{height:clamp(190px,21vw,290px);margin-top:6px}#frames3d img{width:100%;height:100%;object-fit:contain}
 .frame-labels{margin-top:-14px;display:grid;grid-template-columns:repeat(3,1fr);font:600 17px Montserrat,sans-serif;color:var(--body)}
-.frame-labels mark{background:linear-gradient(100deg,transparent 3%,rgba(46,138,163,.26) 6%,rgba(46,138,163,.2) 94%,transparent 98%);color:var(--acc);padding:1px 10px;border-radius:8px 3px 9px 4px}
+.frame-labels mark{background:linear-gradient(100deg,transparent 3%,rgba(250,176,140,.5) 6%,rgba(250,176,140,.42) 94%,transparent 98%);color:var(--acc);padding:1px 10px;border-radius:8px 3px 9px 4px}
 .nums{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.9fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);margin-top:44px}
 .nums .n{font:700 clamp(46px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .nums p{margin:10px 0 18px;color:var(--muted);font-size:16.5px;line-height:1.45}
@@ -65,31 +65,31 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 .steps3d li{display:flex;flex-direction:column;gap:3px}.steps3d img{width:100%;max-width:190px;height:auto;margin-bottom:8px;transform-origin:50% 100%;animation:focus 12.5s calc(var(--i)*2.5s) infinite both}
 .steps3d b{font:700 17px Montserrat,sans-serif}.steps3d span{color:var(--muted2);font-size:14.5px}
 @keyframes focus{0%,22%,100%{opacity:.72;transform:scale(.9)}4%,18%{opacity:1;transform:none}}
-.steps-line{position:relative;height:3px;border-radius:3px;background:var(--line);margin-top:22px}.steps-line i{position:absolute;inset:0;border-radius:3px;background:#16809C;transform-origin:left;animation:run 12.5s linear infinite}
+.steps-line{position:relative;height:3px;border-radius:3px;background:var(--line);margin-top:22px}.steps-line i{position:absolute;inset:0;border-radius:3px;background:#2E93AE;transform-origin:left;animation:run 12.5s linear infinite}
 @keyframes run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:900px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.nums>:nth-child(2){grid-column:1/-1;grid-row:2}}
 @media (max-width:620px){.nums{grid-template-columns:minmax(0,1fr)}.nums>:nth-child(2){grid-row:auto}.steps3d{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.steps3d li:last-child{grid-column:1/-1}.steps3d img{max-width:150px}}
 @media (prefers-reduced-motion:reduce){.steps3d img{opacity:1}}
 </style>
-<script>document.documentElement.className='js';try{var t=localStorage.getItem('ss-theme')||'light';document.documentElement.setAttribute('style',(t==='dark'?'--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2':'--bg:#fff;--surface:#F1F7F9;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468')+';color-scheme:'+t+';background:'+(t==='dark'?'#04202A':'#FFFFFF'));}catch(e){}</script>
+<script>document.documentElement.className='js';try{var t=localStorage.getItem('ss-theme')||'light';document.documentElement.setAttribute('style',(t==='dark'?'--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2':'--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82')+';color-scheme:'+t+';background:'+(t==='dark'?'#04202A':'#FFFFFF'));}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <div id="app">
-<div style="--bg:#fff;--surface:#F1F7F9;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
+<div style="--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
 
-<aside style="--surface:#fff;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468;flex:1 1 240px;max-width:300px;background:#0A4557;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#A3BEC8">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" style="flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:#2C4A55"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0B2A35;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:3px">☀</span></button></div>
+<aside style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:1 1 240px;max-width:300px;background:#1F6E86;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#DCEBF0">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" style="flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:#2C4A55"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#18343F;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:3px">☀</span></button></div>
 <nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
 <a class="on" aria-current="page" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-<a href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work &amp; courses</a>
+<a href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work Explorer</a>
 <a href="about.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About &amp; contact</a>
 <a href="journey.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Know my journey</a>
 </nav>
-<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#0A4557;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
-<div style="background:#0D5166;border-radius:14px;padding:16px">
-<div style="font-size:13px;color:#A3BEC8">Your progress</div>
-<div style="height:6px;background:rgba(255,255,255,.18);border-radius:9px;margin:10px 0 8px"><div style="width:33%;height:6px;background:#8FD3E2;border-radius:9px"></div></div>
+<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1F6E86;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<div style="background:#2A7C95;border-radius:14px;padding:16px">
+<div style="font-size:13px;color:#DCEBF0">Your progress</div>
+<div style="height:6px;background:rgba(255,255,255,.18);border-radius:9px;margin:10px 0 8px"><div style="width:33%;height:6px;background:#FFCDB3;border-radius:9px"></div></div>
 <div style="font-size:13px">1 of 3 sections explored</div>
 </div>
 </aside>
@@ -103,9 +103,9 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <section style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px">
 <div style="flex:1.2 1 390px;min-width:0">
 <div class="up" style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.09em;font-weight:600;color:var(--acc)">DEVELOPER EDUCATION · PRODUCT ENABLEMENT</div>
-<h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:38px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#16809C" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
+<h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:38px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#F29A72" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
 <p class="up" style="animation-delay:.24s;font-size:18px;line-height:1.6;color:var(--muted);margin:24px 0 0;max-width:520px">Tutorials, courses, video and docs that <span data-rn="highlight">people actually finish</span>.</p>
-<div class="up" style="animation-delay:.36s;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a href="work.html" style="background:#0F5C73;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See my work →</a><a href="work.html#projects" style="border:1.5px solid var(--ink);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">Browse projects</a></div>
+<div class="up" style="animation-delay:.36s;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a href="work.html" style="background:#237A94;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See my work →</a><a href="work.html#projects" style="border:1.5px solid var(--ink);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">Browse projects</a></div>
 </div>
 
 <div class="up frames" style="animation-delay:.2s" role="img" aria-label="Animation: a tangled thread becomes clear lines, then rising adoption bars">
@@ -117,8 +117,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 
 <section aria-label="Numbers" class="nums">
 <div><div class="n">0</div><p>modules in a product academy I built</p><div class="blocks" role="img" aria-label="Ten blocks, one per module"><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i><i style="transition:opacity .25s,transform .25s;opacity:0.16;transform:scale(.7)"></i></div></div>
-<div><div class="n">~0</div><p>Python tutorials published, one dot each</p><svg class="dots" viewBox="0 0 580 50" role="img" aria-label="290 dots, one per tutorial"><defs><pattern id="dp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#16809C"></circle></pattern></defs><rect width="580" height="50" fill="url(#dp)" opacity=".16"></rect><rect width="0" height="50" fill="url(#dp)"></rect></svg></div>
-<div><div class="n">0%</div><p>less time per training video with AI</p><div class="ba"><span><i style="background:var(--line);width:0%"></i></span><b>Before</b><span><i style="background:#16809C;width:0%"></i></span><b>With AI</b></div></div>
+<div><div class="n">~0</div><p>Python tutorials published, one dot each</p><svg class="dots" viewBox="0 0 580 50" role="img" aria-label="290 dots, one per tutorial"><defs><pattern id="dp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#2E93AE"></circle></pattern></defs><rect width="580" height="50" fill="url(#dp)" opacity=".16"></rect><rect width="0" height="50" fill="url(#dp)"></rect></svg></div>
+<div><div class="n">0%</div><p>less time per training video with AI</p><div class="ba"><span><i style="background:var(--line);width:0%"></i></span><b>Before</b><span><i style="background:#2E93AE;width:0%"></i></span><b>With AI</b></div></div>
 </section>
 
 <section aria-label="How I work" style="margin-top:48px">
@@ -129,15 +129,15 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </section>
 
 <section aria-label="Make it plain" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:20px">
-<div style="--surface:#fff;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468;flex:2 1 420px;min-width:0;background:#0A4557;color:var(--chip2);border-radius:22px;padding:30px">
-<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#8FD3E2">MY JOB, LIVE · JARGON</span><span style="font-family:Montserrat,sans-serif;font-size:12px;color:#A3BEC8">1 / 3</span></div>
-<p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:#A3BEC8;text-decoration:line-through;text-decoration-color:#16809C;min-height:120px">Configure suppression logic across heterogeneous list-ingestion workflows to enforce multi-jurisdictional calling compliance.</p>
-<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button style="background:#0F5C73;color:#fff;border:none;border-radius:999px;padding:11px 18px;font:600 15px Open Sans,sans-serif;cursor:pointer">Translate it</button><button style="background:transparent;color:var(--chip2);border:1.5px solid var(--muted2);border-radius:999px;padding:10px 16px;font:600 15px Open Sans,sans-serif;cursor:pointer">Next example</button></div>
+<div style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:2 1 420px;min-width:0;background:#1F6E86;color:var(--chip2);border-radius:22px;padding:30px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#FFCDB3">MY JOB, LIVE · JARGON</span><span style="font-family:Montserrat,sans-serif;font-size:12px;color:#DCEBF0">1 / 3</span></div>
+<p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:#DCEBF0;text-decoration:line-through;text-decoration-color:#2E93AE;min-height:120px">Configure suppression logic across heterogeneous list-ingestion workflows to enforce multi-jurisdictional calling compliance.</p>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button style="background:#FFC9AC;color:#18343F;border:none;border-radius:999px;padding:11px 18px;font:600 15px Open Sans,sans-serif;cursor:pointer">Translate it</button><button style="background:transparent;color:#F5FAFB;border:1.5px solid #9CC9D8;border-radius:999px;padding:10px 16px;font:600 15px Open Sans,sans-serif;cursor:pointer">Next example</button></div>
 </div>
 <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<a class="card" href="work.html#case-studies" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">2</span><span><b>Case studies</b><br><span style="color:var(--muted2);font-size:14px">Academy · Build vs buy</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
-<a class="card" href="work.html#projects" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">13</span><span><b>Python projects</b><br><span style="color:var(--muted2);font-size:14px">+1 coming soon</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
-<a class="card" href="work.html#courses" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">7</span><span><b>Courses</b><br><span style="color:var(--muted2);font-size:14px">PyCharm · Scraping · more</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#case-studies" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">2</span><span><b>Case studies</b><br><span style="color:var(--muted2);font-size:14px">Academy · Build vs buy</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#projects" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">13</span><span><b>Python projects</b><br><span style="color:var(--muted2);font-size:14px">+1 coming soon</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#courses" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">7</span><span><b>Courses</b><br><span style="color:var(--muted2);font-size:14px">PyCharm · Scraping · more</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
 </div>
 </section>
 
@@ -155,25 +155,25 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 </div>
 </div>
-<div id="sayo"><div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#0B2A35);pointer-events:none">
+<div id="sayo"><div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#18343F);pointer-events:none">
 
 <button aria-label="Sayo, your guide: show a tip" style="pointer-events:auto;background:transparent;border:none;padding:0;cursor:pointer;transition:transform .3s ease;transform:scale(.72);transform-origin:bottom right">
 <svg aria-hidden="true" width="96" height="112" viewBox="0 0 96 112">
-<ellipse cx="48" cy="106" rx="24" ry="4" fill="#0B2A35" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
+<ellipse cx="48" cy="106" rx="24" ry="4" fill="#18343F" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"></animateTransform>
-<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#0B4C60" stroke-width="7" stroke-linecap="round"></path>
-<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#16809C"></path>
-<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#0B4C60" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
-<rect x="31" y="22" width="34" height="9" rx="2" fill="#0B2A35"></rect>
-<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#0B2A35"></path>
-<path d="M78 20 v15" stroke="#0B2A35" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
+<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"></path>
+<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#2E93AE"></path>
+<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
+<rect x="31" y="22" width="34" height="9" rx="2" fill="#18343F"></rect>
+<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#18343F"></path>
+<path d="M78 20 v15" stroke="#18343F" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
 <ellipse cx="38" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
 <ellipse cx="58" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
-<circle cx="39" cy="57" r="3.6" fill="#0B2A35"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="59" cy="57" r="3.6" fill="#0B2A35"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="29" cy="70" r="4" fill="#8FD3E2" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#8FD3E2" opacity=".7"></circle>
-<path d="M41 73 q7 7 14 0" fill="none" stroke="#0B2A35" stroke-width="2.4" stroke-linecap="round"></path>
+<circle cx="39" cy="57" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="59" cy="57" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="29" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle>
+<path d="M41 73 q7 7 14 0" fill="none" stroke="#18343F" stroke-width="2.4" stroke-linecap="round"></path>
 </g>
 </svg>
 </button>
@@ -181,18 +181,18 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <script type="text/x-template" id="tpl-page">
 <div style="{{ themeVars }}"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
 
-<aside style="--surface:#fff;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468;flex:1 1 240px;max-width:300px;background:#0A4557;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#A3BEC8">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
+<aside style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:1 1 240px;max-width:300px;background:#1F6E86;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#DCEBF0">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
 <nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
 <a class="on" aria-current="page" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-<a href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work &amp; courses</a>
+<a href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work Explorer</a>
 <a href="about.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About &amp; contact</a>
 <a href="journey.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Know my journey</a>
 </nav>
-<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#0A4557;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
-<div style="background:#0D5166;border-radius:14px;padding:16px">
-<div style="font-size:13px;color:#A3BEC8">Your progress</div>
-<div style="height:6px;background:rgba(255,255,255,.18);border-radius:9px;margin:10px 0 8px"><div style="width:33%;height:6px;background:#8FD3E2;border-radius:9px"></div></div>
+<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1F6E86;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<div style="background:#2A7C95;border-radius:14px;padding:16px">
+<div style="font-size:13px;color:#DCEBF0">Your progress</div>
+<div style="height:6px;background:rgba(255,255,255,.18);border-radius:9px;margin:10px 0 8px"><div style="width:33%;height:6px;background:#FFCDB3;border-radius:9px"></div></div>
 <div style="font-size:13px">1 of 3 sections explored</div>
 </div>
 </aside>
@@ -206,9 +206,9 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <section style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px">
 <div style="flex:1.2 1 390px;min-width:0">
 <div class="up" style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.09em;font-weight:600;color:var(--acc)">DEVELOPER EDUCATION · PRODUCT ENABLEMENT</div>
-<h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:38px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#16809C" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
+<h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:38px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#F29A72" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
 <p class="up" style="animation-delay:.24s;font-size:18px;line-height:1.6;color:var(--muted);margin:24px 0 0;max-width:520px">Tutorials, courses, video and docs that <span data-rn="highlight">people actually finish</span>.</p>
-<div class="up" style="animation-delay:.36s;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a href="work.html" style="background:#0F5C73;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See my work →</a><a href="work.html#projects" style="border:1.5px solid var(--ink);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">Browse projects</a></div>
+<div class="up" style="animation-delay:.36s;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a href="work.html" style="background:#237A94;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See my work →</a><a href="work.html#projects" style="border:1.5px solid var(--ink);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px">Browse projects</a></div>
 </div>
 
 <div class="up frames" style="animation-delay:.2s" role="img" aria-label="Animation: a tangled thread becomes clear lines, then rising adoption bars">
@@ -220,7 +220,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 
 <section aria-label="Numbers" class="nums" ref="{{ statsRef }}">
 <div><div class="n">{{ n1 }}</div><p>modules in a product academy I built</p><div class="blocks" role="img" aria-label="Ten blocks, one per module"><sc-for list="{{ blocks }}" as="k"><i style="{{ k.style }}"></i></sc-for></div></div>
-<div><div class="n">~{{ n2 }}</div><p>Python tutorials published, one dot each</p><svg class="dots" viewBox="0 0 580 50" role="img" aria-label="290 dots, one per tutorial"><defs><pattern id="dp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#16809C"></circle></pattern></defs><rect width="580" height="50" fill="url(#dp)" opacity=".16"></rect><rect width="{{ dotsW }}" height="50" fill="url(#dp)"></rect></svg></div>
+<div><div class="n">~{{ n2 }}</div><p>Python tutorials published, one dot each</p><svg class="dots" viewBox="0 0 580 50" role="img" aria-label="290 dots, one per tutorial"><defs><pattern id="dp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#2E93AE"></circle></pattern></defs><rect width="580" height="50" fill="url(#dp)" opacity=".16"></rect><rect width="{{ dotsW }}" height="50" fill="url(#dp)"></rect></svg></div>
 <div><div class="n">{{ n3 }}%</div><p>less time per training video with AI</p><div class="ba"><span><i style="{{ ba1 }}"></i></span><b>Before</b><span><i style="{{ ba2 }}"></i></span><b>With AI</b></div></div>
 </section>
 
@@ -232,15 +232,15 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </section>
 
 <section aria-label="Make it plain" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:20px">
-<div style="--surface:#fff;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468;flex:2 1 420px;min-width:0;background:#0A4557;color:var(--chip2);border-radius:22px;padding:30px">
-<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#8FD3E2">MY JOB, LIVE · {{ modeLabel }}</span><span style="font-family:Montserrat,sans-serif;font-size:12px;color:#A3BEC8">{{ pairLabel }}</span></div>
+<div style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:2 1 420px;min-width:0;background:#1F6E86;color:var(--chip2);border-radius:22px;padding:30px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#FFCDB3">MY JOB, LIVE · {{ modeLabel }}</span><span style="font-family:Montserrat,sans-serif;font-size:12px;color:#DCEBF0">{{ pairLabel }}</span></div>
 <p style="{{ textStyle }}">{{ shownText }}</p>
-<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button onClick="{{ toggle }}" style="background:#0F5C73;color:#fff;border:none;border-radius:999px;padding:11px 18px;font:600 15px Open Sans,sans-serif;cursor:pointer">{{ toggleLabel }}</button><button onClick="{{ nextPair }}" style="background:transparent;color:var(--chip2);border:1.5px solid var(--muted2);border-radius:999px;padding:10px 16px;font:600 15px Open Sans,sans-serif;cursor:pointer">Next example</button></div>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button onClick="{{ toggle }}" style="background:#FFC9AC;color:#18343F;border:none;border-radius:999px;padding:11px 18px;font:600 15px Open Sans,sans-serif;cursor:pointer">{{ toggleLabel }}</button><button onClick="{{ nextPair }}" style="background:transparent;color:#F5FAFB;border:1.5px solid #9CC9D8;border-radius:999px;padding:10px 16px;font:600 15px Open Sans,sans-serif;cursor:pointer">Next example</button></div>
 </div>
 <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<a class="card" href="work.html#case-studies" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">2</span><span><b>Case studies</b><br><span style="color:var(--muted2);font-size:14px">Academy · Build vs buy</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
-<a class="card" href="work.html#projects" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">13</span><span><b>Python projects</b><br><span style="color:var(--muted2);font-size:14px">+1 coming soon</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
-<a class="card" href="work.html#courses" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#16809C">7</span><span><b>Courses</b><br><span style="color:var(--muted2);font-size:14px">PyCharm · Scraping · more</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#case-studies" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">2</span><span><b>Case studies</b><br><span style="color:var(--muted2);font-size:14px">Academy · Build vs buy</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#projects" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">13</span><span><b>Python projects</b><br><span style="color:var(--muted2);font-size:14px">+1 coming soon</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
+<a class="card" href="work.html#courses" style="flex:1;text-decoration:none;background:var(--surface);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center"><span style="font-family:Montserrat,sans-serif;font-size:34px;font-weight:600;color:#2E93AE">7</span><span><b>Courses</b><br><span style="color:var(--muted2);font-size:14px">PyCharm · Scraping · more</span></span><span style="margin-left:auto;color:var(--acc);font-weight:600">→</span></a>
 </div>
 </section>
 
@@ -251,7 +251,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ options }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div>
 <sc-if value="{{ showReply }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px"><span style="font-family:Montserrat,sans-serif;font-size:25px;color:var(--acc)">{{ reply }}</span><button onClick="{{ nextQ }}" style="background:var(--ink);color:var(--on-ink);border:none;border-radius:999px;padding:10px 16px;font:600 14px Open Sans,sans-serif;cursor:pointer">Continue →</button></div></sc-if>
 </sc-if>
-<sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}"><h2 style="font-family:Montserrat,sans-serif;font-weight:700;font-size:23px;margin:12px 0 14px">Checkpoint passed. Sounds like we'd have plenty to talk about.</h2><a href="mailto:shubhamsayon@gmail.com" style="background:#0F5C73;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;display:inline-block">Say hello →</a></sc-if>
+<sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}"><h2 style="font-family:Montserrat,sans-serif;font-weight:700;font-size:23px;margin:12px 0 14px">Checkpoint passed. Sounds like we'd have plenty to talk about.</h2><a href="mailto:shubhamsayon@gmail.com" style="background:#237A94;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;display:inline-block">Say hello →</a></sc-if>
 </section>
 <footer id="resume" style="margin-top:32px;color:var(--muted2);font-size:14px">© 2026 Shubham Sayon · Built by me, with AI as my pair programmer. · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
 </main>
@@ -259,31 +259,31 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 </script>
 <script type="text/x-template" id="tpl-sayo">
-<div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#0B2A35);pointer-events:none">
+<div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#18343F);pointer-events:none">
 <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
 <div role="status" style="{{ bubbleStyle }}">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--acc,#0B5468)">SAYO · YOUR GUIDE</span><span style="font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted2,#526C77)">{{ tipLabel }}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--acc,#1F6B82)">SAYO · YOUR GUIDE</span><span style="font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted2,#526C77)">{{ tipLabel }}</span></div>
 <p style="margin:8px 0 12px;font-size:15px;line-height:1.5">{{ tip }}</p>
-<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ hide }}" style="background:transparent;border:none;color:var(--muted2,#5A7682);font:500 13px Open Sans,sans-serif;cursor:pointer;padding:6px 8px">Hide</button><button onClick="{{ next }}" style="background:var(--ink,#0B2A35);color:var(--on-ink,#fff);border:none;border-radius:999px;font:600 13px Open Sans,sans-serif;cursor:pointer;padding:7px 12px">Next tip ›</button></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ hide }}" style="background:transparent;border:none;color:var(--muted2,#5A7682);font:500 13px Open Sans,sans-serif;cursor:pointer;padding:6px 8px">Hide</button><button onClick="{{ next }}" style="background:var(--ink,#18343F);color:var(--on-ink,#fff);border:none;border-radius:999px;font:600 13px Open Sans,sans-serif;cursor:pointer;padding:7px 12px">Next tip ›</button></div>
 </div>
 </sc-if>
 <button onClick="{{ toggle }}" aria-label="{{ btnLabel }}" style="{{ charStyle }}">
 <svg aria-hidden="true" width="96" height="112" viewBox="0 0 96 112">
-<ellipse cx="48" cy="106" rx="24" ry="4" fill="#0B2A35" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
+<ellipse cx="48" cy="106" rx="24" ry="4" fill="#18343F" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"></animateTransform>
-<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#0B4C60" stroke-width="7" stroke-linecap="round"></path>
-<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#16809C"></path>
-<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#0B4C60" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
-<rect x="31" y="22" width="34" height="9" rx="2" fill="#0B2A35"></rect>
-<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#0B2A35"></path>
-<path d="M78 20 v15" stroke="#0B2A35" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
+<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"></path>
+<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#2E93AE"></path>
+<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
+<rect x="31" y="22" width="34" height="9" rx="2" fill="#18343F"></rect>
+<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#18343F"></path>
+<path d="M78 20 v15" stroke="#18343F" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
 <ellipse cx="38" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
 <ellipse cx="58" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
-<circle cx="{{ p1x }}" cy="{{ py }}" r="3.6" fill="#0B2A35"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="{{ p2x }}" cy="{{ py }}" r="3.6" fill="#0B2A35"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="29" cy="70" r="4" fill="#8FD3E2" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#8FD3E2" opacity=".7"></circle>
-<path d="M41 73 q7 7 14 0" fill="none" stroke="#0B2A35" stroke-width="2.4" stroke-linecap="round"></path>
+<circle cx="{{ p1x }}" cy="{{ py }}" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="{{ p2x }}" cy="{{ py }}" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="29" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle>
+<path d="M41 73 q7 7 14 0" fill="none" stroke="#18343F" stroke-width="2.4" stroke-linecap="round"></path>
 </g>
 </svg>
 </button>
@@ -296,6 +296,6 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <script src="assets/js/sayo.js"></script>
 <script src="assets/js/pages/index.js"></script>
 <script>DCLite.mount(document.getElementById('app'), document.getElementById('tpl-page').textContent, Component, {});DCLite.mount(document.getElementById('sayo'), document.getElementById('tpl-sayo').textContent, SayoGuide, { page: 'home' });</script>
-<script type="module" src="assets/js/frames3d.js"></script>
+<script defer src="assets/js/3d.bundle.js"></script>
 </body>
 </html>

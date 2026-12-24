@@ -3,8 +3,8 @@ import * as THREE from './vendor/three.module.min.js';
 export { THREE };
 
 export const C = { skin:'#f7cfb4', skinD:'#eab393', hair:'#1b2340', hairHi:'#3b4a86', ink:'#14213a',
-  petrol:'#0f5c73', petrolD:'#083d4f', petrolM:'#2e8aa3', petrolL:'#a9d5df', ice:'#e6f3f6', white:'#ffffff',
-  pants:'#2a3552', wood:'#d9a877', gold:'#f2bf4e', coral:'#e8836b', paper:'#fbfdfe' };
+  petrol:'#237a94', petrolD:'#17596e', petrolM:'#4aa3bc', petrolL:'#b9dfe8', ice:'#e6f3f6', white:'#ffffff',
+  pants:'#2a3552', wood:'#d9a877', gold:'#f7c27a', coral:'#f4a07a', paper:'#fbfdfe' };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
@@ -258,7 +258,7 @@ export function lights(scene, shadows = true) {
 }
 // Soft contact shadow that needs no floor.
 export function blob(w = 1.6, d = .6, a = .3) {
-  const m = picture(1, 1, x => { const g = x.createRadialGradient(.5, .5, 0, .5, .5, .5); g.addColorStop(0, `rgba(8,61,79,${a})`); g.addColorStop(1, 'rgba(8,61,79,0)'); x.fillStyle = g; x.fillRect(0, 0, 1, 1); }, 128);
+  const m = picture(1, 1, x => { const g = x.createRadialGradient(.5, .5, 0, .5, .5, .5); g.addColorStop(0, `rgba(23,89,110,${a})`); g.addColorStop(1, 'rgba(23,89,110,0)'); x.fillStyle = g; x.fillRect(0, 0, 1, 1); }, 128);
   m.material = new THREE.MeshBasicMaterial({ map: m.material.map, transparent: true, depthWrite: false }); m.rotation.x = -Math.PI / 2; m.scale.set(w, d, 1); m.position.y = .012; return m;
 }
 
@@ -284,6 +284,6 @@ export function step(i) {
   if (i === 3) { a = new Avatar({ top: '#e4eef2' }); at(a.root, .75, 0, 0, -.12); a.pose({ R: [-1.05, 1.62, .35], L: [.75, .8, .2], talk: 1, tilt: [0, -.2, 0], mood: 'smile' }, true);
     const b = put(group(mesh(slab(1.9, 1.3, .12, .1), C.petrol), mesh(slab(1.66, 1.06, .02, .05, .005), '#d5ebf1', { pos: [0, 0, .07], ink: 0 }), mesh(ball(.27), C.white, { pos: [0, .06, .1], scale: [1, 1, .3] }), mesh(new THREE.ConeGeometry(.14, .06, 3), C.petrol, { pos: [.02, .06, .2], rot: [Math.PI / 2, Math.PI / 2, 0], ink: 0 }), mesh(caps(.03, 1.3), C.white, { pos: [0, -.38, .1], rot: [0, 0, Math.PI / 2], ink: 0 }), mesh(caps(.034, .78), C.coral, { pos: [-.26, -.38, .12], rot: [0, 0, Math.PI / 2], ink: 0 })), -1.35, 1.75, .3, .22); void b; }
   if (i === 4) { a = new Avatar({ top: C.petrolM }); at(a.root, .95, 0, 0, -.05); a.pose({ L: [.98, 2.05, .2], R: [-.98, 2.05, .2], mood: 'joy' }, true);
-    [[.5, C.petrolL], [.85, '#6fb3c4'], [1.25, C.petrolM], [1.75, C.petrolD]].forEach(([h, c], k) => put(mesh(slab(.36, h, .36, .05), c), -1.75 + k * .43, h / 2 + .03, .1)); put(P.star(), -.46, 2.12, .15); }
+    [[.5, C.petrolL], [.85, '#8ec6d5'], [1.25, C.petrolM], [1.75, C.petrolD]].forEach(([h, c], k) => put(mesh(slab(.36, h, .36, .05), c), -1.75 + k * .43, h / 2 + .03, .1)); put(P.star(), -.46, 2.12, .15); }
   const s = blob(1.9, .9, .34); s.position.x = a.root.position.x; g.add(s); g.userData.avatar = a; g.add(a.root); return g;
 }

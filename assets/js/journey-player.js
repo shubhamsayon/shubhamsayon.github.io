@@ -1,5 +1,7 @@
 // "Know my journey": a 3D story player (default) and a page-turning storybook.
 // The words live once, in the <article> list in journey.html; both views read them from there.
+(() => {
+'use strict';
 const root = document.getElementById('journey'), $ = (s, e = root) => e.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const CH = [...root.querySelectorAll('article')].map(a => ({ year: a.dataset.year, tag: $('.tag', a).textContent, org: $('h2', a).textContent, role: $('.role', a)?.textContent || '', beats: [...a.querySelectorAll('.beats li')].map(l => l.textContent), flow: [...a.querySelectorAll('.flow li')].map(l => l.textContent), end: $('.end', a)?.textContent || '', links: $('.links', a)?.innerHTML || '', alt: a.dataset.alt }));
@@ -40,7 +42,7 @@ function play(on) { if (on && done()) chapterTo(0); if (on) started = true; play
 let tock = performance.now(); setInterval(() => { const now = performance.now(), dt = Math.min(1, (now - tock) / 1000); tock = now; if (!playing || mode !== 'story' || document.hidden) return; const c = CH[k]; clock += dt; $('.line span').style.setProperty('--p', Math.min(1, clock / (c.dur[beat] - .9))); bar(); if (clock < c.dur[beat]) return; if (beat < c.lines.length - 1) { beat++; clock = 0; line(); } else if (k < N - 1) chapterTo(k + 1); else play(false); }, 100);
 
 async function film() { // the 3D set, with the still pictures as a fallback
-  const { THREE, chapter, lights } = await import('./scenes3d.js'); await Promise.all(['600', '700', '800'].map(w => document.fonts.load(w + ' 20px Montserrat')));
+  if (!window.Scenes3D) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/js/3d.bundle.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); const { THREE, chapter, lights } = window.Scenes3D; await Promise.all(['600', '700', '800'].map(w => document.fonts.load(w + ' 20px Montserrat')));
   const el = $('.set'), r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1.6, .1, 80); lights(scene); let cur = null, next = null, out = 0, age = 0, w = 0, h = 0, visible = true, zoom = 17.5;
   const drop = c => { scene.remove(c.group); c.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material?.map) { o.material.map.dispose(); o.material.dispose(); } }); };
@@ -75,3 +77,4 @@ root.addEventListener('click', e => { const b = e.target.closest('button'); if (
 addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const s = mode === 'story'; if (e.key === 'ArrowRight') s ? chapterTo(k + 1) : turn(pg + 1); else if (e.key === 'ArrowLeft') s ? chapterTo(k - 1) : turn(pg - 1); else if (e.key === ' ' && s && !e.target.closest('button,a')) play(!playing); else return; if (s) { started = true; hud(); } e.preventDefault(); });
 let sx = null; $('.spread').addEventListener('pointerdown', e => sx = e.clientX); $('.spread').addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 60 && !String(getSelection())) turn(pg + (e.clientX < sx ? 1 : -1)); sx = null; });
 document.addEventListener('visibilitychange', tune); root.song = song; addEventListener('hashchange', () => setMode(location.hash === '#read' ? 'read' : 'story')); setMode(location.hash === '#read' ? 'read' : 'story'); words(); hud(); poster(); film().catch(() => poster());
+})();
