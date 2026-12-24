@@ -1,9 +1,9 @@
 /* Shared styles for every page. Page-specific styles live in each page's <style> block. */
 
 /* The menu and the larger blue panels: change these to recolour them */
-:root { --side: #CFE0E7; --side-ink: #243C46; --side-mute: #4B6672; --side-card: rgba(255,255,255,.5); --side-track: rgba(59,102,117,.2); --side-on: #3F6E7F;
+:root { --side: linear-gradient(180deg, #F6F9FA 0%, #EAF1F4 45%, #D9E6EB 100%); --side-ink: #243C46; --side-mute: #4B6672; --side-card: rgba(255,255,255,.75); --side-track: rgba(59,102,117,.2); --side-on: #3F6E7F;
   --panel: #DBE8ED; --panel-ink: #243C46; --panel-mute: #43606B; --panel-acc: #3F6E7F; --panel-box: #F1F6F8; --panel-line: #86A9B6; }
-[data-theme=dark] { --side: #22393F; --side-ink: #EAF5F8; --side-mute: #B9CDD4; --side-card: rgba(255,255,255,.09); --side-track: rgba(255,255,255,.18); --side-on: #3F6E7F;
+[data-theme=dark] { --side: linear-gradient(180deg, #263F47 0%, #1D3239 100%); --side-ink: #EAF5F8; --side-mute: #B9CDD4; --side-card: rgba(255,255,255,.09); --side-track: rgba(255,255,255,.18); --side-on: #3F6E7F;
   --panel: #2B4A56; --panel-ink: #F5FAFB; --panel-mute: #DCEBF0; --panel-acc: #FFCDB3; --panel-box: #3A5966; --panel-line: #6F93A0; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -116,3 +116,8 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
   .js main > section { opacity: 1; transform: none; transition: none; }
 }
 
+
+/* The menu's edge and its white button stay visible on the pale gradient */
+aside { box-shadow: inset -1px 0 0 rgba(134,180,195,.28); }
+aside a[download] { box-shadow: 0 0 0 1.5px #BFD3DA; }
+.nav a:not(.on):hover { box-shadow: 0 0 0 1px rgba(134,180,195,.35); }
