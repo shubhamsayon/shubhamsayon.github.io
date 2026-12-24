@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-A7vGpzkaSkf+X7JMuhqEEc64kSBPRWeZ/6nkp52sg7Q=' 'sha256-2ah8UbplDfk9EhvZaEXUYHbat7awPO7CljH7e9FlwfY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-auwhxB8LDiC8Q8s4J3vBtpjlWX267WWKU+3noMfUpCo=' 'sha256-2ah8UbplDfk9EhvZaEXUYHbat7awPO7CljH7e9FlwfY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Case study: Building a product academy from zero · Shubham Sayon</title>
 <meta name="description" content="How I architected DNCSolution Academy: 10 modules, 3 role-based learning paths, video lessons and quizzes.">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shubham Sayon, Developer Educator: making complex products easy to learn and adopt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1F6E86">
+<meta name="theme-color" content="#CFE0E7">
 <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,29 +29,29 @@
 <style>
 body{margin:0;background:var(--bg)}
 a{color:var(--ink)}a:hover{color:var(--acc)}
-.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:#EAF5F8;font-weight:500}
-.nav a:hover{background:#2A7C95;color:#fff}
-.nav a.on{background:#FFD9C5;color:#18343F}
-.nav a.on svg{color:#1F6E86}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--side-ink);font-weight:500}
+.nav a:hover{background:var(--side-card);color:var(--side-ink)}
+.nav a.on{background:var(--side-on);color:#fff}
+.nav a.on svg{color:#fff}
 .toc a{display:block;padding:7px 0;text-decoration:none;color:var(--muted)}
 .toc a:hover{color:var(--acc)}
 </style>
-<script>document.documentElement.className='js';try{var t=localStorage.getItem('ss-theme')||'light';document.documentElement.setAttribute('style',(t==='dark'?'--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2':'--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82')+';color-scheme:'+t+';background:'+(t==='dark'?'#04202A':'#FFFFFF'));}catch(e){}</script>
+<script>document.documentElement.className='js';try{var t=localStorage.getItem('ss-theme')||'light';document.documentElement.setAttribute('style',(t==='dark'?'--bg:#14262D;--surface:#1D343D;--ink:#EAF5F8;--on-ink:#14262D;--muted:#A9C3CC;--muted2:#97B4BF;--body:#BFD3DA;--chip:#28424C;--chip2:#223A44;--line:#2F4A55;--line2:#426270;--tint:#2B4651;--acc:#A9CFDB':'--bg:#fff;--surface:#FFF6F0;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F')+';color-scheme:'+t+';background:'+(t==='dark'?'#14262D':'#FFFFFF'));}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <div id="app">
-<div style="--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
+<div style="--bg:#fff;--surface:#FFF6F0;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
 
-<aside style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:1 1 240px;max-width:300px;background:#1F6E86;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#DCEBF0">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" style="flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:#2C4A55"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#18343F;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:3px">☀</span></button></div>
+<aside style="--surface:#fff;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F;flex:1 1 240px;max-width:300px;background:var(--side);color:var(--side-ink);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--side-ink)"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--side-mute)">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" style="flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:#2C4A55"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#243C46;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:3px">☀</span></button></div>
 <nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
 <a href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
 <a class="on" aria-current="page" href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work Explorer</a>
 <a href="about.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About &amp; contact</a>
 <a href="journey.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Know my journey</a>
 </nav>
-<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1F6E86;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#47788A;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
 </aside>
 
 <main id="content" style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
@@ -71,8 +71,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <h2 id="problem" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 14px">The problem</h2>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:32px">
 <div style="flex:1 1 220px;background:var(--line);border-radius:16px;padding:18px;font-size:15px;line-height:1.9"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--muted);margin-bottom:6px">BEFORE</div>✕ Scattered documents<br>✕ One-off training sessions<br>✕ The same questions, again and again</div>
-<svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20"><path d="M2 10h26M21 3l8 7-8 7" fill="none" stroke="#2E93AE" stroke-width="3" stroke-linecap="round"></path></svg>
-<div style="flex:1 1 220px;background:var(--tint);border:1.5px solid #237A94;border-radius:16px;padding:18px;font-size:15px;line-height:1.9;color:var(--ink)"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--acc);margin-bottom:6px">AFTER</div>✓ One self-paced academy<br>✓ A learning path for each role<br>✓ A quiz and docs after every module</div>
+<svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20"><path d="M2 10h26M21 3l8 7-8 7" fill="none" stroke="#6797A8" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="flex:1 1 220px;background:var(--tint);border:1.5px solid #4A7C8E;border-radius:16px;padding:18px;font-size:15px;line-height:1.9;color:var(--ink)"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--acc);margin-bottom:6px">AFTER</div>✓ One self-paced academy<br>✓ A learning path for each role<br>✓ A quiz and docs after every module</div>
 </div>
 
 <h2 id="built" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 6px">What I built: the learning map</h2>
@@ -95,13 +95,13 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 
 </div>
-<div style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;background:#1F6E86;color:var(--chip2);border-radius:18px;padding:22px;margin-bottom:32px">
-<div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#FFCDB3">EVERY MODULE FOLLOWS THE SAME LOOP</div>
+<div style="--surface:#fff;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F;background:var(--panel);color:var(--panel-ink);border-radius:18px;padding:22px;margin-bottom:32px">
+<div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">EVERY MODULE FOLLOWS THE SAME LOOP</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px">
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Watch</b><br><span style="font-size:13px;color:#DCEBF0">8–60 min video</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Check</b><br><span style="font-size:13px;color:#DCEBF0">end-of-module quiz</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Read</b><br><span style="font-size:13px;color:#DCEBF0">matching help doc</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#237A94;border-radius:12px;padding:14px 10px"><b>Do</b><br><span style="font-size:13px">in the product</span></span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Watch</b><br><span style="font-size:13px;color:var(--panel-mute)">8–60 min video</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Check</b><br><span style="font-size:13px;color:var(--panel-mute)">end-of-module quiz</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Read</b><br><span style="font-size:13px;color:var(--panel-mute)">matching help doc</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:#3F6E7F;color:#fff;border-radius:12px;padding:14px 10px"><b>Do</b><br><span style="font-size:13px">in the product</span></span>
 </div>
 </div>
 
@@ -114,7 +114,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 
 <h2 id="results" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 10px">Results so far</h2>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px"><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B82" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span><b>Sales demos</b><br><span style="font-size:14px;color:var(--muted2)">used to show the product</span></span></div><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B82" stroke-width="2"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c1-3 3-5 6-5s5 2 6 5M16 11l2 2 4-4"></path></svg></span><span><b>Client onboarding</b><br><span style="font-size:14px;color:var(--muted2)">used by Customer Success</span></span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px"><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F6E7F" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span><b>Sales demos</b><br><span style="font-size:14px;color:var(--muted2)">used to show the product</span></span></div><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F6E7F" stroke-width="2"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c1-3 3-5 6-5s5 2 6 5M16 11l2 2 4-4"></path></svg></span><span><b>Client onboarding</b><br><span style="font-size:14px;color:var(--muted2)">used by Customer Success</span></span></div></div>
 <h2 id="next" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 10px">What I'd do next</h2>
 <p style="margin:0">Add automated certificates on completion (see <a href="case-certificates.html">the next case study</a>), and track completion and quiz data to show which modules reduce support questions.</p>
 <div style="margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--line2);padding-top:22px"><a href="work.html" style="text-decoration:none;font-weight:600">← All work</a><a href="case-certificates.html" style="text-decoration:none;font-weight:600;color:var(--acc)">Next: Build vs buy →</a></div>
@@ -140,25 +140,25 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 </div>
 </div>
-<div id="sayo"><div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#18343F);pointer-events:none">
+<div id="sayo"><div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#243C46);pointer-events:none">
 
 <button aria-label="Sayo, your guide: show a tip" style="pointer-events:auto;background:transparent;border:none;padding:0;cursor:pointer;transition:transform .3s ease;transform:scale(.72);transform-origin:bottom right">
 <svg aria-hidden="true" width="96" height="112" viewBox="0 0 96 112">
-<ellipse cx="48" cy="106" rx="24" ry="4" fill="#18343F" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
+<ellipse cx="48" cy="106" rx="24" ry="4" fill="#243C46" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"></animateTransform>
-<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"></path>
-<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#2E93AE"></path>
-<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
-<rect x="31" y="22" width="34" height="9" rx="2" fill="#18343F"></rect>
-<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#18343F"></path>
-<path d="M78 20 v15" stroke="#18343F" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
+<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#3F6E7F" stroke-width="7" stroke-linecap="round"></path>
+<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#6797A8"></path>
+<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#3F6E7F" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
+<rect x="31" y="22" width="34" height="9" rx="2" fill="#243C46"></rect>
+<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#243C46"></path>
+<path d="M78 20 v15" stroke="#243C46" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#BFD9E1"></circle>
 <ellipse cx="38" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
 <ellipse cx="58" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
-<circle cx="39" cy="57" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="59" cy="57" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="39" cy="57" r="3.6" fill="#243C46"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="59" cy="57" r="3.6" fill="#243C46"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
 <circle cx="29" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle>
-<path d="M41 73 q7 7 14 0" fill="none" stroke="#18343F" stroke-width="2.4" stroke-linecap="round"></path>
+<path d="M41 73 q7 7 14 0" fill="none" stroke="#243C46" stroke-width="2.4" stroke-linecap="round"></path>
 </g>
 </svg>
 </button>
@@ -166,15 +166,15 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <script type="text/x-template" id="tpl-page">
 <div style="{{ themeVars }}"><div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s">
 
-<aside style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;flex:1 1 240px;max-width:300px;background:#1F6E86;color:var(--line);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#DCEBF0">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
+<aside style="--surface:#fff;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F;flex:1 1 240px;max-width:300px;background:var(--side);color:var(--side-ink);padding:28px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><a href="index.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--side-ink)"><img src="assets/img/mark.webp" alt="" width="44" height="44" style="border-radius:50%;flex:none"><span><span style="display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:600">Shubham Sayon</span><span style="display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--side-mute)">LEARNING PORTFOLIO</span></span></a><button role="switch" aria-checked="{{ isDark }}" aria-label="Dark mode" title="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}">{{ knobIcon }}</span></button></div>
 <nav class="nav" aria-label="Main" style="display:flex;flex-direction:column;gap:4px">
 <a href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
 <a class="on" aria-current="page" href="work.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="6.6" r="1.6"/></svg>Work Explorer</a>
 <a href="about.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About &amp; contact</a>
 <a href="journey.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Know my journey</a>
 </nav>
-<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1F6E86;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
+<a href="assets/Shubham-Sayon-Resume.pdf" download style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#47788A;text-decoration:none;font-weight:700;padding:12px;border-radius:12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download resume</a>
 </aside>
 
 <main id="content" style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
@@ -194,8 +194,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <h2 id="problem" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 14px">The problem</h2>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:32px">
 <div style="flex:1 1 220px;background:var(--line);border-radius:16px;padding:18px;font-size:15px;line-height:1.9"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--muted);margin-bottom:6px">BEFORE</div>✕ Scattered documents<br>✕ One-off training sessions<br>✕ The same questions, again and again</div>
-<svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20"><path d="M2 10h26M21 3l8 7-8 7" fill="none" stroke="#2E93AE" stroke-width="3" stroke-linecap="round"></path></svg>
-<div style="flex:1 1 220px;background:var(--tint);border:1.5px solid #237A94;border-radius:16px;padding:18px;font-size:15px;line-height:1.9;color:var(--ink)"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--acc);margin-bottom:6px">AFTER</div>✓ One self-paced academy<br>✓ A learning path for each role<br>✓ A quiz and docs after every module</div>
+<svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20"><path d="M2 10h26M21 3l8 7-8 7" fill="none" stroke="#6797A8" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="flex:1 1 220px;background:var(--tint);border:1.5px solid #4A7C8E;border-radius:16px;padding:18px;font-size:15px;line-height:1.9;color:var(--ink)"><div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--acc);margin-bottom:6px">AFTER</div>✓ One self-paced academy<br>✓ A learning path for each role<br>✓ A quiz and docs after every module</div>
 </div>
 
 <h2 id="built" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 6px">What I built: the learning map</h2>
@@ -208,13 +208,13 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 </sc-for>
 </div>
-<div style="--surface:#fff;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82;background:#1F6E86;color:var(--chip2);border-radius:18px;padding:22px;margin-bottom:32px">
-<div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:#FFCDB3">EVERY MODULE FOLLOWS THE SAME LOOP</div>
+<div style="--surface:#fff;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F;background:var(--panel);color:var(--panel-ink);border-radius:18px;padding:22px;margin-bottom:32px">
+<div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">EVERY MODULE FOLLOWS THE SAME LOOP</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px">
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Watch</b><br><span style="font-size:13px;color:#DCEBF0">8–60 min video</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Check</b><br><span style="font-size:13px;color:#DCEBF0">end-of-module quiz</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#2A7C95;border-radius:12px;padding:14px 10px"><b>Read</b><br><span style="font-size:13px;color:#DCEBF0">matching help doc</span></span><span style="color:#2E93AE;font-weight:700">→</span>
-<span style="flex:1 1 110px;text-align:center;background:#237A94;border-radius:12px;padding:14px 10px"><b>Do</b><br><span style="font-size:13px">in the product</span></span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Watch</b><br><span style="font-size:13px;color:var(--panel-mute)">8–60 min video</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Check</b><br><span style="font-size:13px;color:var(--panel-mute)">end-of-module quiz</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:var(--panel-box);border-radius:12px;padding:14px 10px"><b>Read</b><br><span style="font-size:13px;color:var(--panel-mute)">matching help doc</span></span><span style="color:var(--panel-acc);font-weight:700">→</span>
+<span style="flex:1 1 110px;text-align:center;background:#3F6E7F;color:#fff;border-radius:12px;padding:14px 10px"><b>Do</b><br><span style="font-size:13px">in the product</span></span>
 </div>
 </div>
 
@@ -227,7 +227,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 
 <h2 id="results" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 10px">Results so far</h2>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px"><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B82" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span><b>Sales demos</b><br><span style="font-size:14px;color:var(--muted2)">used to show the product</span></span></div><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B82" stroke-width="2"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c1-3 3-5 6-5s5 2 6 5M16 11l2 2 4-4"></path></svg></span><span><b>Client onboarding</b><br><span style="font-size:14px;color:var(--muted2)">used by Customer Success</span></span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px"><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F6E7F" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span><b>Sales demos</b><br><span style="font-size:14px;color:var(--muted2)">used to show the product</span></span></div><div style="flex:1 1 200px;background:var(--surface);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F6E7F" stroke-width="2"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c1-3 3-5 6-5s5 2 6 5M16 11l2 2 4-4"></path></svg></span><span><b>Client onboarding</b><br><span style="font-size:14px;color:var(--muted2)">used by Customer Success</span></span></div></div>
 <h2 id="next" style="font-family:Montserrat,sans-serif;font-size:26px;color:var(--ink);margin:0 0 10px">What I'd do next</h2>
 <p style="margin:0">Add automated certificates on completion (see <a href="case-certificates.html">the next case study</a>), and track completion and quiz data to show which modules reduce support questions.</p>
 <div style="margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--line2);padding-top:22px"><a href="work.html" style="text-decoration:none;font-weight:600">← All work</a><a href="case-certificates.html" style="text-decoration:none;font-weight:600;color:var(--acc)">Next: Build vs buy →</a></div>
@@ -254,31 +254,31 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </div>
 </script>
 <script type="text/x-template" id="tpl-sayo">
-<div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#18343F);pointer-events:none">
+<div style="position:fixed;right:24px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink,#243C46);pointer-events:none">
 <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
 <div role="status" style="{{ bubbleStyle }}">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--acc,#1F6B82)">SAYO · YOUR GUIDE</span><span style="font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted2,#526C77)">{{ tipLabel }}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--acc,#3F6E7F)">SAYO · YOUR GUIDE</span><span style="font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted2,#526C77)">{{ tipLabel }}</span></div>
 <p style="margin:8px 0 12px;font-size:15px;line-height:1.5">{{ tip }}</p>
-<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ hide }}" style="background:transparent;border:none;color:var(--muted2,#5A7682);font:500 13px Open Sans,sans-serif;cursor:pointer;padding:6px 8px">Hide</button><button onClick="{{ next }}" style="background:var(--ink,#18343F);color:var(--on-ink,#fff);border:none;border-radius:999px;font:600 13px Open Sans,sans-serif;cursor:pointer;padding:7px 12px">Next tip ›</button></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ hide }}" style="background:transparent;border:none;color:var(--muted2,#5A7682);font:500 13px Open Sans,sans-serif;cursor:pointer;padding:6px 8px">Hide</button><button onClick="{{ next }}" style="background:var(--ink,#243C46);color:var(--on-ink,#fff);border:none;border-radius:999px;font:600 13px Open Sans,sans-serif;cursor:pointer;padding:7px 12px">Next tip ›</button></div>
 </div>
 </sc-if>
 <button onClick="{{ toggle }}" aria-label="{{ btnLabel }}" style="{{ charStyle }}">
 <svg aria-hidden="true" width="96" height="112" viewBox="0 0 96 112">
-<ellipse cx="48" cy="106" rx="24" ry="4" fill="#18343F" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
+<ellipse cx="48" cy="106" rx="24" ry="4" fill="#243C46" opacity=".15"><animate attributeName="rx" values="24;19;24" dur="3.2s" repeatCount="indefinite"></animate></ellipse>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"></animateTransform>
-<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"></path>
-<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#2E93AE"></path>
-<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#2A7C95" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
-<rect x="31" y="22" width="34" height="9" rx="2" fill="#18343F"></rect>
-<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#18343F"></path>
-<path d="M78 20 v15" stroke="#18343F" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#A9D9E4"></circle>
+<path d="M14 66 q-8 4 -8 14" fill="none" stroke="#3F6E7F" stroke-width="7" stroke-linecap="round"></path>
+<path d="M48 24 c22 0 36 16 36 38 s-14 38 -36 38 s-36 -16 -36 -38 s14 -38 36 -38z" fill="#6797A8"></path>
+<path d="M82 64 q12 -6 12 -20" fill="none" stroke="#3F6E7F" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 82 64;-22 82 64;0 82 64;-22 82 64;0 82 64" dur="1.6s" begin="0.4s" repeatCount="2"></animateTransform></path>
+<rect x="31" y="22" width="34" height="9" rx="2" fill="#243C46"></rect>
+<path d="M48 6 L84 18 L48 30 L12 18 Z" fill="#243C46"></path>
+<path d="M78 20 v15" stroke="#243C46" stroke-width="2"></path><circle cx="78" cy="37" r="3" fill="#BFD9E1"></circle>
 <ellipse cx="38" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
 <ellipse cx="58" cy="56" rx="8" ry="9" fill="#fff"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></ellipse>
-<circle cx="{{ p1x }}" cy="{{ py }}" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
-<circle cx="{{ p2x }}" cy="{{ py }}" r="3.6" fill="#18343F"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="{{ p1x }}" cy="{{ py }}" r="3.6" fill="#243C46"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
+<circle cx="{{ p2x }}" cy="{{ py }}" r="3.6" fill="#243C46"><animate attributeName="r" values="3.6;3.6;0.4;3.6" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"></animate></circle>
 <circle cx="29" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle><circle cx="67" cy="70" r="4" fill="#FFCDB3" opacity=".7"></circle>
-<path d="M41 73 q7 7 14 0" fill="none" stroke="#18343F" stroke-width="2.4" stroke-linecap="round"></path>
+<path d="M41 73 q7 7 14 0" fill="none" stroke="#243C46" stroke-width="2.4" stroke-linecap="round"></path>
 </g>
 </svg>
 </button>

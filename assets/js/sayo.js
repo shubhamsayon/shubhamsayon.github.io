@@ -35,7 +35,7 @@ class SayoGuide extends DCLogic {
     return {
       open: s.open, tip: T[s.i], tipLabel: (s.i + 1) + '/' + T.length,
       p1x: 39, p2x: 59, py: 57 + dy,
-      bubbleStyle: 'pointer-events:auto;width:280px;box-sizing:border-box;background:var(--surface,#fff);border:1.5px solid var(--ink,#18343F);border-radius:16px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink,#18343F);transition:opacity .35s ease, transform .35s ease;transform-origin:bottom right;' + (s.shown ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(8px) scale(.96)'),
+      bubbleStyle: 'pointer-events:auto;width:280px;box-sizing:border-box;background:var(--surface,#fff);border:1.5px solid var(--ink,#243C46);border-radius:16px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink,#243C46);transition:opacity .35s ease, transform .35s ease;transform-origin:bottom right;' + (s.shown ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(8px) scale(.96)'),
       charStyle: 'pointer-events:auto;background:transparent;border:none;padding:0;cursor:pointer;transition:transform .3s ease;transform:' + (s.open ? 'scale(1)' : 'scale(.72)') + ';transform-origin:bottom right',
       btnLabel: s.open ? 'Sayo, your guide' : 'Sayo, your guide: show a tip',
       next: () => { this.touched = true; this.setState({ i: (s.i + 1) % T.length }); },

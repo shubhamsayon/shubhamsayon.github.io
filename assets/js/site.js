@@ -111,13 +111,13 @@
   }
 
   var THEMES = {
-    light: '--bg:#fff;--surface:#FFF6F0;--ink:#18343F;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#1F6B82',
-    dark: '--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2'
+    light: '--bg:#fff;--surface:#FFF6F0;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F',
+    dark: '--bg:#14262D;--surface:#1D343D;--ink:#EAF5F8;--on-ink:#14262D;--muted:#A9C3CC;--muted2:#97B4BF;--body:#BFD3DA;--chip:#28424C;--chip2:#223A44;--line:#2F4A55;--line2:#426270;--tint:#2B4651;--acc:#A9CFDB'
   };
   function syncTheme() {
     var t = 'light';
     try { t = localStorage.getItem('ss-theme') || ('light'); } catch (e) {}
-    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#04202A' : '#FFFFFF'));
+    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#14262D' : '#FFFFFF'));
     document.documentElement.setAttribute('data-theme', t);
   }
 

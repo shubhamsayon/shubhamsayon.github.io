@@ -9,7 +9,8 @@ The pages in the folder above are the source: edit them directly. (Before the De
 | Case studies, projects, courses | The lists at the top of `assets/js/universe.js`, and the plain list in `work.html` |
 | The 3D character | `_build/3d/avatar3d.js`, then rebuild the 3D file (below) |
 | The 3D journey scenes | `_build/3d/scenes3d.js`, then rebuild the 3D file (below) (stills for the Read view: `assets/img/journey/`) |
-| Colours | The `--ink`, `--acc` and other values in each page's theme strings, and `assets/js/site.js` |
+| Menu and panel colours | The `--side` and `--panel` values at the top of `assets/css/site.css` |
+| Other colours | The `--ink`, `--acc` and other values in each page's theme strings, and `assets/js/site.js` |
 
 After any edit to a page, refresh its first paint and security fingerprints (needs Node.js):
 

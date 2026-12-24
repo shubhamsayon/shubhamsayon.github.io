@@ -1,5 +1,11 @@
 /* Shared styles for every page. Page-specific styles live in each page's <style> block. */
 
+/* The menu and the larger blue panels: change these to recolour them */
+:root { --side: #CFE0E7; --side-ink: #243C46; --side-mute: #4B6672; --side-card: rgba(255,255,255,.5); --side-track: rgba(59,102,117,.2); --side-on: #3F6E7F;
+  --panel: #DBE8ED; --panel-ink: #243C46; --panel-mute: #43606B; --panel-acc: #3F6E7F; --panel-box: #F1F6F8; --panel-line: #86A9B6; }
+[data-theme=dark] { --side: #22393F; --side-ink: #EAF5F8; --side-mute: #B9CDD4; --side-card: rgba(255,255,255,.09); --side-track: rgba(255,255,255,.18); --side-on: #3F6E7F;
+  --panel: #2B4A56; --panel-ink: #F5FAFB; --panel-mute: #DCEBF0; --panel-acc: #FFCDB3; --panel-box: #3A5966; --panel-line: #6F93A0; }
+
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 main { overflow-x: clip; }
@@ -8,7 +14,7 @@ img, video { max-width: 100%; display: block; }
 
 /* Keyboard focus that is easy to see on light and dark backgrounds */
 a:focus-visible, button:focus-visible {
-  outline: 3px solid #2E93AE;
+  outline: 3px solid #6797A8;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -16,7 +22,7 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link for keyboard and screen-reader users */
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: #18343F; color: #fff; padding: 10px 14px; border-radius: 8px;
+  background: #243C46; color: #fff; padding: 10px 14px; border-radius: 8px;
   font: 600 14px 'Open Sans', system-ui, sans-serif; text-decoration: none;
 }
 .skip:focus { top: 12px; }
@@ -110,5 +116,3 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
   .js main > section { opacity: 1; transform: none; transition: none; }
 }
 
-/* Dark mode: the blue panels go deeper, so they don't glare */
-[data-theme=dark] aside, [data-theme=dark] [style*="background:#1F6E86"], [data-theme=dark] [style*="background: rgb(31, 110, 134)"] { background: #124A5C !important; }
