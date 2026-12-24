@@ -1,16 +1,14 @@
 /* Shared styles for every page. Page-specific styles live in each page's <style> block. */
 
 /* Colour coding: warm white page, white cards, sky and navy panels, orange for actions and labels.
-   --side is the menu, --panel the larger feature panels. */
-:root { --side: #fff; --side-ink: #2C4459; --side-mute: #54708A; --side-card: #F1F5F8; --side-track: #DEE9EF; --side-on: linear-gradient(120deg, #0D1F33 0%, #17456B 100%); --edge: #E3EAEF;
+   --side is the gradient menu, --panel the larger feature panels. */
+:root { --side: var(--grad); --side-ink: #fff; --side-mute: #BDD3DD; --side-card: rgba(255,255,255,.1); --side-track: rgba(255,255,255,.22); --side-on: rgba(255,255,255,.17); --edge: #E3EAEF;
   --panel: #DEE9EF; --panel-ink: #12293E; --panel-mute: #42607C; --panel-acc: #9C4A08; --panel-box: #fff; --panel-line: #8FA9C0; }
-[data-theme=dark] { --side: #0A192A; --side-ink: #DEE9EF; --side-mute: #8FA9C0; --side-card: #12293E; --side-track: #24435E; --side-on: linear-gradient(120deg, #17456B 0%, #2E6E86 115%); --edge: #1B3A54;
+[data-theme=dark] { --edge: #1B3A54;
   --panel: #16324A; --panel-ink: #fff; --panel-mute: #BDD3DD; --panel-acc: #F79B33; --panel-box: #1B3F5E; --panel-line: #5B7A94; }
 :root { --grad: linear-gradient(160deg, #0D1F33 0%, #17456B 62%, #4FA8AC 160%); --grad-s: linear-gradient(120deg, #12293E 0%, #17456B 60%, #2E6E86 115%); }
 .navy { --panel: var(--grad); --panel-ink: #fff; --panel-mute: #DEE9EF; --panel-acc: #F79B33; --panel-line: rgba(255,255,255,.4); }
-.hero { --ink: #fff; --muted: #DEE9EF; --body: #DEE9EF; --acc: #F79B33; background: var(--grad); color: #fff; border-radius: 24px; padding: 40px 38px 34px; box-shadow: 0 26px 50px -30px rgba(13,31,51,.6); }
-[data-theme=dark] .hero, [data-theme=dark] .navy { box-shadow: 0 0 0 1px #24435E; }
-@media (max-width: 620px) { .hero { padding: 28px 20px 24px; border-radius: 20px; } }
+[data-theme=dark] .navy { box-shadow: 0 0 0 1px #24435E; }
 main [style*="background:var(--surface)"], main [style*="background: var(--surface)"] { box-shadow: 0 0 0 1px var(--edge); }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -43,7 +41,6 @@ a:focus-visible, button:focus-visible {
 
 /* Hand-drawn highlights sit behind the text */
 [data-rn] { position: relative; }
-.hero [data-rn=highlight][data-rn-done] { color: #0D1F33; transition: color .5s; }
 .rough-annotation { pointer-events: none; }
 
 /* ---------- Responsive layout ---------- */

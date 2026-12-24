@@ -1,4 +1,5 @@
-// "Know my journey": a 3D story player (default) and a page-turning storybook.
+// "Know my journey": a 3D story that plays by itself (default) and a page-turning storybook.
+// The story has no player controls: a click on the scene or the space bar pauses it, and a replay button appears at the end.
 // The words live once, in the <article> list in journey.html; both views read them from there.
 (() => {
 'use strict';
@@ -7,35 +8,33 @@ const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&g
 const CH = [...root.querySelectorAll('article')].map(a => ({ year: a.dataset.year, tag: $('.tag', a).textContent, org: $('h2', a).textContent, role: $('.role', a)?.textContent || '', beats: [...a.querySelectorAll('.beats li')].map(l => l.textContent), flow: [...a.querySelectorAll('.flow li')].map(l => l.textContent), end: $('.end', a)?.textContent || '', links: $('.links', a)?.innerHTML || '', alt: a.dataset.alt }));
 const N = CH.length, pad = k => String(k).padStart(2, '0'), img = k => `assets/img/journey/${pad(k)}.webp`;
 CH.forEach(c => { c.lines = [...c.beats, ...(c.end ? [c.end] : [])]; c.dur = c.lines.map(l => Math.max(2.6, l.length / 17) + 1); c.total = c.dur.reduce((a, b) => a + b, 0); });
-const mins = Math.round(CH.reduce((a, c) => a + c.total, 0) / 60);
 const svg = p => `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${p}</svg>`;
-const IC = { play: '<path d="M7 4l13 8-13 8z"/>', pause: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', prev: '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>', next: '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>', on: '<path d="M9 17.500V5l11-2v12.500a2.800 2.800 0 1 1-2-2.700V7.300L11 8.600v9.900a2.800 2.800 0 1 1-2-2.700z"/>', off: '<path d="M9 17.500V11l2 2v5.500a2.800 2.800 0 1 1-2-2.700zM9 5l11-2v11l-2-2V7.300l-6 1.100-3-3zM3.500 2.100L2.100 3.500l18.400 18.400 1.400-1.400z"/>', full: '<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>' };
+const IC = { play: '<path d="M7 4l13 8-13 8z"/>', again: '<path d="M12 5V1.500L6.500 6 12 10.500V7a5.500 5.500 0 1 1-5.500 5.500H4.500A7.500 7.500 0 1 0 12 5z"/>' };
 
 const host = document.createElement('div'); host.innerHTML = `
 <div class="j-switch" role="group" aria-label="Choose how to view the journey"><button data-mode="story">${svg(IC.play)}Story</button><button data-mode="read">${svg('<path d="M4 5c3-1.500 6-1 8 1 2-2 5-2.500 8-1v14c-3-1.500-6-1-8 1-2-2-5-2.500-8-1z"/>')}Read</button></div>
-<section class="film" aria-label="Journey story player">
+<section class="film" aria-label="Journey story">
  <div class="screen"><div class="dusk"></div><div class="set"><img alt=""></div>
-  <div class="words"><div class="w-in"><div class="kick"></div><h2></h2><div class="role"></div><p class="line" aria-live="polite"><span></span></p><ol class="chips"></ol><div class="links"></div></div></div>
-  <button class="begin"><span>${svg(IC.play)}</span><b>Play my story</b><small>About ${mins} minutes, with soft music</small></button></div>
- <div class="bar"><div class="segs2" role="group" aria-label="Chapters">${CH.map((c, k) => `<button data-ch="${k}" aria-label="Chapter ${k}, ${c.year}: ${esc(c.org)}"><i><u></u></i><span>${c.year}</span></button>`).join('')}</div>
-  <div class="ctl"><button data-a="prev" aria-label="Previous chapter">${svg(IC.prev)}</button><button data-a="play" class="main" aria-label="Play story"></button><button data-a="next" aria-label="Next chapter">${svg(IC.next)}</button><span class="stat"></span><button data-a="music"></button><button data-a="full" aria-label="Full screen" title="Full screen">${svg(IC.full)}</button></div></div>
+  <div class="words"><div class="w-card"><div class="w-in"><div class="kick"></div><h2></h2><div class="role"></div><p class="line" aria-live="polite"><span></span></p><ol class="chips"></ol><div class="links"></div></div><i class="thread" aria-hidden="true"><u></u></i></div></div>
+  <button class="again" hidden>${svg(IC.again)}Replay story</button></div>
 </section>
 <section class="tome" aria-label="Journey storybook"><div class="spread"><div class="pg L"></div><div class="pg R"></div><nav class="marks" aria-label="Bookmarks">${CH.map((c, k) => `<button data-pg="${k}" aria-label="Open chapter ${k}, ${c.year}: ${esc(c.org)}">${c.year}</button>`).join('')}</nav></div>
  <div class="turn"><button data-t="-1">← Previous</button><span></span><button data-t="1">Next page →</button></div></section>`;
 root.append(host); root.classList.add('ready');
 
 /* ---------- story ---------- */
-let k = 0, beat = 0, clock = 0, playing = false, started = false, mode = 'story', stage = null, music = true;
-try { music = localStorage.getItem('ss-music') !== 'off'; } catch (e) {}
+let k = 0, beat = 0, clock = 0, playing = false, started = false, mode = 'story', stage = null, ready = false, muted = false;
 const song = new Audio(); song.src = 'assets/audio/journey.mp3'; song.loop = true; song.preload = 'none'; song.volume = 0; let fade = 0;
-function tune() { const want = music && playing && mode === 'story' && !document.hidden ? (k === 8 ? .16 : .34) : 0; if (want && song.paused) song.play().catch(() => {}); clearInterval(fade);
+function tune() { const want = playing && mode === 'story' && !document.hidden ? (k === 8 ? .16 : .34) : 0; if (want && song.paused) song.play().then(() => { muted = false; note(); }, e => { if (e.name === 'NotAllowedError') { muted = true; note(); } }); clearInterval(fade);
   fade = setInterval(() => { const v = song.volume + Math.sign(want - song.volume) * Math.min(.015, Math.abs(want - song.volume)); song.volume = Math.max(0, Math.min(1, v)); if (Math.abs(v - want) < .002) { clearInterval(fade); if (!want) song.pause(); } }, 40); }
 function words() { const c = CH[k], w = $('.w-in'); w.style.animation = 'none'; w.offsetWidth; w.style.animation = ''; $('.words .kick').textContent = c.tag; $('.words h2').textContent = c.org; $('.words .role').textContent = c.role; $('.chips').innerHTML = c.flow.map(f => `<li>${esc(f)}</li>`).join(''); $('.words .links').innerHTML = c.links; $('.screen').dataset.k = k; line(); }
 function line() { const c = CH[k], p = $('.line'), s = $('.line span'); s.textContent = c.lines[beat]; p.classList.toggle('fin', !!c.end && beat === c.lines.length - 1); p.style.animation = 'none'; p.offsetWidth; p.style.animation = ''; s.style.setProperty('--p', 0); [...$('.chips').children].forEach((e, i) => e.classList.toggle('on', (beat + 1) / c.lines.length >= (i + 1) / c.flow.length || beat === c.lines.length - 1)); }
-function hud() { $('[data-a=play]').innerHTML = svg(playing ? IC.pause : IC.play); $('[data-a=play]').setAttribute('aria-label', playing ? 'Pause story' : 'Play story'); const m = $('[data-a=music]'); m.innerHTML = svg(music ? IC.on : IC.off); m.setAttribute('aria-label', music ? 'Turn music off' : 'Turn music on'); m.title = m.getAttribute('aria-label'); m.setAttribute('aria-pressed', music);
-  $('.stat').textContent = playing ? `Chapter ${k} of ${N - 1}` : done() ? 'The end. Thanks for watching!' : started ? 'Paused' : 'Ready when you are'; root.classList.toggle('playing', playing); root.classList.toggle('started', started); root.querySelectorAll('[data-ch]').forEach((b, i) => b.setAttribute('aria-current', i === k)); bar(); }
+// browsers hold back sound until the first click or key press on the page, so say so
+function note() { const f = $('.film'), s = done() ? '' : started && !playing ? 'Paused · click to continue' : playing && muted ? 'Click anywhere for music' : ''; s ? f.dataset.note = s : delete f.dataset.note; }
+function hud() { root.classList.toggle('playing', playing); $('.again').hidden = playing || !done(); note(); bar(); }
 const done = () => k === N - 1 && beat === CH[k].lines.length - 1 && clock >= CH[k].dur[beat];
-function bar() { const c = CH[k], at = c.dur.slice(0, beat).reduce((a, b) => a + b, 0) + clock; root.querySelectorAll('.segs2 u').forEach((u, i) => u.style.width = (i < k ? 100 : i > k ? 0 : Math.min(100, at / c.total * 100)) + '%'); }
+const all = CH.reduce((a, c) => a + c.total, 0);
+function bar() { const past = CH.slice(0, k).reduce((a, c) => a + c.total, 0) + CH[k].dur.slice(0, beat).reduce((a, b) => a + b, 0) + clock; $('.thread u').style.width = Math.min(100, past / all * 100) + '%'; }
 function chapterTo(n, b = 0) { k = Math.max(0, Math.min(N - 1, n)); beat = b; clock = 0; words(); hud(); stage ? stage.show(k) : poster(); tune(); }
 function poster() { const i = $('.set img'); if (i) { i.src = img(k); i.alt = CH[k].alt; } }
 function play(on) { if (on && done()) chapterTo(0); if (on) started = true; playing = on; hud(); tune(); }
@@ -47,7 +46,7 @@ async function film() { // the 3D set, with the still pictures as a fallback
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1.6, .1, 80); lights(scene); let cur = null, next = null, out = 0, age = 0, w = 0, h = 0, visible = true, zoom = 17.5;
   const drop = c => { scene.remove(c.group); c.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material?.map) { o.material.map.dispose(); o.material.dispose(); } }); };
   const put = n => { if (cur) drop(cur); cur = chapter(n); scene.add(cur.group); age = 0; cur.step(still ? 12 : .01, beat, still); };
-  const size = () => { w = el.clientWidth; h = el.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; const over = getComputedStyle($('.words')).position === 'absolute'; if (over) cam.setViewOffset(w, h, w * .205, 0, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); };
+  const size = () => { w = el.clientWidth; h = el.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; const over = getComputedStyle($('.words')).position === 'absolute'; if (over) cam.setViewOffset(w, h, w * .215, 0, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); };
   put(k); new ResizeObserver(size).observe(el); size(); el.textContent = ''; el.append(r.domElement); r.domElement.setAttribute('role', 'img'); r.domElement.setAttribute('aria-label', CH[k].alt);
   new IntersectionObserver(e => visible = e[0].isIntersecting).observe(el);
   let last = performance.now(); requestAnimationFrame(function f(n) { requestAnimationFrame(f); const dt = Math.min(.05, Math.max(0, (n - last) / 1000)); last = n; if (!visible || mode !== 'story' || document.hidden || !w) return;
@@ -69,12 +68,13 @@ function turn(n) { n = Math.max(0, Math.min(N - 1, n)); if (busy || n === pg) re
   const a = leaf.animate([{ transform: `rotateY(${f ? 0 : -180}deg)` }, { transform: `rotateY(${f ? -180 : 0}deg)` }], { duration: 850, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }); a.onfinish = () => { $('.spread>.pg.L').innerHTML = L(to); $('.spread>.pg.R').innerHTML = Rr(to); leaf.remove(); busy = false; }; }
 
 /* ---------- wiring ---------- */
-function setMode(m, push) { if (m === 'read' && mode === 'story' && started) { pg = k; } mode = m; root.dataset.mode = m; root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); if (m === 'read') { if (playing) play(false); paint(pg); marks(); } tune(); if (push) try { history.replaceState(null, '', m === 'read' ? '#read' : location.pathname); } catch (e) {} }
-root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.mode) return setMode(d.mode, true); if (b.classList.contains('begin')) return play(true); if (d.ch) { started = true; chapterTo(+d.ch); return; } if (d.pg) return turn(+d.pg); if (d.t) return turn(pg + +d.t);
-  if (d.a === 'play') play(!playing); if (d.a === 'prev') { started = true; chapterTo(clock > 3 || beat ? k : k - 1); } if (d.a === 'next') { started = true; chapterTo(k + 1); } if (d.a === 'music') { music = !music; try { localStorage.setItem('ss-music', music ? 'on' : 'off'); } catch (x) {} hud(); tune(); }
-  if (d.a === 'full') { const f = $('.film'); document.fullscreenElement ? document.exitFullscreen() : f.requestFullscreen?.().catch(() => {}); } });
-addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const s = mode === 'story'; if (e.key === 'ArrowRight') s ? chapterTo(k + 1) : turn(pg + 1); else if (e.key === 'ArrowLeft') s ? chapterTo(k - 1) : turn(pg - 1); else if (e.key === ' ' && s && !e.target.closest('button,a')) play(!playing); else return; if (s) { started = true; hud(); } e.preventDefault(); });
+function setMode(m, push) { if (m === 'read' && mode === 'story' && started) { pg = k; } mode = m; root.dataset.mode = m; root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); if (m === 'read') { if (playing) { playing = false; hud(); } paint(pg); marks(); } if (m === 'story' && ready && !done()) play(true); else tune(); if (push) try { history.replaceState(null, '', m === 'read' ? '#read' : location.pathname); } catch (e) {} }
+let woke = false; const wake = () => { if (muted && playing) { woke = true; tune(); setTimeout(() => woke = false); } };
+document.addEventListener('click', wake, true); document.addEventListener('keydown', wake, true);
+root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('.screen') && !e.target.closest('a') && !woke && !done() && !String(getSelection())) play(!playing); return; } const d = b.dataset;
+  if (d.mode) return setMode(d.mode, true); if (b.classList.contains('again')) return play(true); if (d.pg) return turn(+d.pg); if (d.t) turn(pg + +d.t); });
+addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const s = mode === 'story'; if (e.key === 'ArrowRight') s ? chapterTo(k + 1) : turn(pg + 1); else if (e.key === 'ArrowLeft') s ? chapterTo(k - 1) : turn(pg - 1); else if (e.key === ' ' && s && !e.target.closest('button,a')) play(!playing); else return; e.preventDefault(); });
 let sx = null; $('.spread').addEventListener('pointerdown', e => sx = e.clientX); $('.spread').addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 60 && !String(getSelection())) turn(pg + (e.clientX < sx ? 1 : -1)); sx = null; });
-document.addEventListener('visibilitychange', tune); root.song = song; addEventListener('hashchange', () => setMode(location.hash === '#read' ? 'read' : 'story')); setMode(location.hash === '#read' ? 'read' : 'story'); words(); hud(); poster(); film().catch(() => poster());
+document.addEventListener('visibilitychange', tune); root.song = song; addEventListener('hashchange', () => setMode(location.hash === '#read' ? 'read' : 'story')); setMode(location.hash === '#read' ? 'read' : 'story'); words(); hud(); poster();
+film().catch(() => poster()).then(() => setTimeout(() => { ready = true; if (mode === 'story') play(true); }, 700));
 })();

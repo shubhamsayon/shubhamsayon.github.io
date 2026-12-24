@@ -98,11 +98,9 @@
     if (!window.RoughNotation || el.hasAttribute('data-rn-done')) return;
     el.setAttribute('data-rn-done', '');
     var type = el.getAttribute('data-rn') || 'underline';
-    // on the navy gradient the marker is solid orange, so its words turn navy as it is drawn
-    var onNavy = type === 'highlight' && el.closest('.hero');
     window.RoughNotation.annotate(el, {
       type: type,
-      color: onNavy ? '#F79B33' : type === 'highlight' ? (document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(247,155,51,.3)' : 'rgba(247,155,51,.5)') : '#E07820',
+      color: type === 'highlight' ? (document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(247,155,51,.3)' : 'rgba(247,155,51,.5)') : '#E07820',
       strokeWidth: type === 'highlight' ? 1 : 2.5,
       padding: type === 'circle' ? 8 : 3,
       iterations: 2,
