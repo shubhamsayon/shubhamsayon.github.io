@@ -89,7 +89,9 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
   aside nav a { justify-content: center; text-align: center; white-space: normal; line-height: 1.2; padding: 8px 6px !important; font-size: 13.5px; min-height: 38px; box-sizing: border-box; }
   aside nav a > span, aside nav a > svg { display: none; }
   aside div[style*="border-radius:14px;padding:16px"] { display: none !important; }
-  aside a[download] { padding: 10px !important; }
+  /* the resume button becomes an icon beside the theme switch */
+  aside { position: relative; }
+  aside a[download] { position: absolute; top: 17px; right: 74px; width: 38px; height: 38px; box-sizing: border-box; padding: 0 !important; gap: 0 !important; font-size: 0; border-radius: 50% !important; }
   #sayo > div { right: 10px !important; bottom: 10px !important; }
   #sayo svg { width: 58px; height: 68px; }
 }

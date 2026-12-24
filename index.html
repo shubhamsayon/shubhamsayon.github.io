@@ -70,6 +70,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 @media (max-width:900px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.nums>:nth-child(2){grid-column:1/-1;grid-row:2}}
 @media (max-width:620px){.nums{grid-template-columns:minmax(0,1fr)}.nums>:nth-child(2){grid-row:auto}.steps3d{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.steps3d li:last-child{grid-column:1/-1}.steps3d img{max-width:150px}}
 @media (prefers-reduced-motion:reduce){.steps3d img{opacity:1}}
+.intro{position:relative;isolation:isolate}#waves{position:absolute;z-index:-1;left:-40px;top:-98px;width:calc(100% + 80px);height:calc(100% + 150px);pointer-events:none}
+@media (max-width:799px){#waves{left:-18px;width:calc(100% + 36px);top:-70px;height:calc(100% + 96px)}}
 </style>
 <script>document.documentElement.className='js';try{var t=localStorage.getItem('ss-theme')||'light';document.documentElement.setAttribute('style',(t==='dark'?'--bg:#0D1F33;--surface:#12293E;--ink:#FAFAF9;--on-ink:#0D1F33;--muted:#A9BFD2;--muted2:#8FA9C0;--body:#BDD3DD;--chip:#1B3A54;--chip2:#16324A;--line:#24435E;--line2:#3B5D7C;--tint:#1B3F5E;--acc:#F79B33':'--bg:#FAFAF9;--surface:#FFFFFF;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B')+';color-scheme:'+t+';background:'+(t==='dark'?'#0D1F33':'#FAFAF9'));}catch(e){}</script>
 </head>
@@ -95,12 +97,11 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </aside>
 
 <main id="content" style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-<div style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.08em;font-weight:600;color:var(--muted2)">HOME · INTRODUCTION</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap">
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="assets/Shubham-Sayon-Resume.pdf" download style="border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px">Resume ↓</a><a href="mailto:shubhamsayon@gmail.com" style="background:var(--ink);color:var(--on-ink);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px">Say hello</a></div>
 </div>
 
-<section style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px">
+<section class="intro" style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px"><canvas id="waves" data-island aria-hidden="true"></canvas>
 <div style="flex:1.2 1 390px;min-width:0">
 <div class="up" style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.09em;font-weight:600;color:var(--acc)">DEVELOPER EDUCATION · PRODUCT ENABLEMENT</div>
 <h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:31.5px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap;color:#E07820">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#E07820" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
@@ -198,12 +199,11 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </aside>
 
 <main id="content" style="flex:999 1 560px;min-width:0;padding:28px 40px 64px;box-sizing:border-box">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-<div style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.08em;font-weight:600;color:var(--muted2)">HOME · INTRODUCTION</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap">
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="assets/Shubham-Sayon-Resume.pdf" download style="border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px">Resume ↓</a><a href="mailto:shubhamsayon@gmail.com" style="background:var(--ink);color:var(--on-ink);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px">Say hello</a></div>
 </div>
 
-<section style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px">
+<section class="intro" style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:28px"><canvas id="waves" data-island aria-hidden="true"></canvas>
 <div style="flex:1.2 1 390px;min-width:0">
 <div class="up" style="font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.09em;font-weight:600;color:var(--acc)">DEVELOPER EDUCATION · PRODUCT ENABLEMENT</div>
 <h1 class="up" style="animation-delay:.12s;font-family:Montserrat,sans-serif;font-weight:700;font-size:31.5px;line-height:1.12;letter-spacing:-.015em;margin:16px 0 0">I make complex products <em style="position:relative;white-space:nowrap;color:#E07820">easy to learn<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:20px"><path class="draw" d="M3 14 C 70 6, 150 18, 230 10 S 360 6, 397 12" fill="none" stroke="#E07820" stroke-width="5" stroke-linecap="round"></path></svg></em> and adopt.</h1>
@@ -296,6 +296,7 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <script src="assets/js/sayo.js"></script>
 <script src="assets/js/pages/index.js"></script>
 <script>DCLite.mount(document.getElementById('app'), document.getElementById('tpl-page').textContent, Component, {});DCLite.mount(document.getElementById('sayo'), document.getElementById('tpl-sayo').textContent, SayoGuide, { page: 'home' });</script>
+<script defer src="assets/js/waves.js"></script>
 <script defer src="assets/js/3d.bundle.js"></script>
 </body>
 </html>

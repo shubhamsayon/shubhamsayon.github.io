@@ -11,7 +11,7 @@ CH.forEach(c => { c.lines = [...c.beats, ...(c.end ? [c.end] : [])]; c.dur = c.l
 const svg = p => `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${p}</svg>`;
 const IC = { play: '<path d="M7 4l13 8-13 8z"/>', again: '<path d="M12 5V1.500L6.500 6 12 10.500V7a5.500 5.500 0 1 1-5.500 5.500H4.500A7.500 7.500 0 1 0 12 5z"/>' };
 
-const host = document.createElement('div'); host.innerHTML = `
+const host = document.createElement('div'); host.className = 'j-host'; host.innerHTML = `
 <div class="j-switch" role="group" aria-label="Choose how to view the journey"><button data-mode="story">${svg(IC.play)}Story</button><button data-mode="read">${svg('<path d="M4 5c3-1.500 6-1 8 1 2-2 5-2.500 8-1v14c-3-1.500-6-1-8 1-2-2-5-2.500-8-1z"/>')}Read</button></div>
 <section class="film" aria-label="Journey story">
  <div class="screen"><div class="dusk"></div><div class="set"><img alt=""></div>
@@ -53,7 +53,7 @@ async function film() { // the 3D set, with the still pictures as a fallback
     if (next != null) { out += dt * 3.2; if (out >= 1 || still) { put(next); next = null; out = 0; } }
     age += dt; cur.step(still ? 0 : dt, Math.min(beat, CH[k].beats.length - 1), still); const g = cur.group, i = still ? 1 : 1 - Math.pow(1 - Math.min(1, age / .9), 3), o = next != null ? out * out : 0;
     g.scale.setScalar(Math.max(.001, (.55 + .45 * i) * (1 - o * .6))); g.rotation.y = (1 - i) * -1.5 + o * 1.4; g.position.y = (1 - i) * -2 - o * 3; r.domElement.style.opacity = next != null ? 1 - o : Math.min(1, age * 4);
-    const push = still ? 0 : (beat % 2) * 1.1; zoom += (17.6 * Math.max(1, (over ? 1.85 : 1.12) / cam.aspect) - push - zoom) * (1 - Math.exp(-dt * 1.4)); const a = still ? .08 : .08 + Math.sin(age * .16) * .16; cam.position.set(Math.sin(a) * zoom, 4.4 + Math.sin(age * .2) * .25, Math.cos(a) * zoom); cam.lookAt(0, 2.05, 0);
+    const push = still ? 0 : (beat % 2) * 1.1; zoom += (17.6 * Math.max(1, (over ? 1.95 : 1.24) / cam.aspect) - push - zoom) * (1 - Math.exp(-dt * 1.4)); const a = still ? .08 : .08 + Math.sin(age * .16) * .16; cam.position.set(Math.sin(a) * zoom, 4.4 + Math.sin(age * .2) * .25, Math.cos(a) * zoom); cam.lookAt(0, 2.05, 0);
     $('.dusk').style.opacity = g.userData.dusk || 0; r.render(scene, cam); });
   stage = { show(n) { r.domElement.setAttribute('aria-label', CH[n].alt); next = n; out = 0; } }; if (cur && k !== 0) stage.show(k);
 }
