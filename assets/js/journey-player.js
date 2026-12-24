@@ -43,17 +43,17 @@ let tock = performance.now(); setInterval(() => { const now = performance.now(),
 async function film() { // the 3D set, with the still pictures as a fallback
   if (!window.Scenes3D) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/js/3d.bundle.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); const { THREE, chapter, lights } = window.Scenes3D; await Promise.all(['600', '700', '800'].map(w => document.fonts.load(w + ' 20px Montserrat')));
   const el = $('.set'), r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1.6, .1, 80); lights(scene); let cur = null, next = null, out = 0, age = 0, w = 0, h = 0, visible = true, zoom = 17.5;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1.6, .1, 80); lights(scene); let cur = null, next = null, out = 0, age = 0, w = 0, h = 0, visible = true, over = false, zoom = 17.5;
   const drop = c => { scene.remove(c.group); c.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material?.map) { o.material.map.dispose(); o.material.dispose(); } }); };
   const put = n => { if (cur) drop(cur); cur = chapter(n); scene.add(cur.group); age = 0; cur.step(still ? 12 : .01, beat, still); };
-  const size = () => { w = el.clientWidth; h = el.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; const over = getComputedStyle($('.words')).position === 'absolute'; if (over) cam.setViewOffset(w, h, w * .215, 0, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); };
+  const size = () => { w = el.clientWidth; h = el.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; over = getComputedStyle($('.words')).position === 'absolute'; if (over) cam.setViewOffset(w, h, w * .215, 0, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); };
   put(k); new ResizeObserver(size).observe(el); size(); el.textContent = ''; el.append(r.domElement); r.domElement.setAttribute('role', 'img'); r.domElement.setAttribute('aria-label', CH[k].alt);
   new IntersectionObserver(e => visible = e[0].isIntersecting).observe(el);
   let last = performance.now(); requestAnimationFrame(function f(n) { requestAnimationFrame(f); const dt = Math.min(.05, Math.max(0, (n - last) / 1000)); last = n; if (!visible || mode !== 'story' || document.hidden || !w) return;
     if (next != null) { out += dt * 3.2; if (out >= 1 || still) { put(next); next = null; out = 0; } }
     age += dt; cur.step(still ? 0 : dt, Math.min(beat, CH[k].beats.length - 1), still); const g = cur.group, i = still ? 1 : 1 - Math.pow(1 - Math.min(1, age / .9), 3), o = next != null ? out * out : 0;
     g.scale.setScalar(Math.max(.001, (.55 + .45 * i) * (1 - o * .6))); g.rotation.y = (1 - i) * -1.5 + o * 1.4; g.position.y = (1 - i) * -2 - o * 3; r.domElement.style.opacity = next != null ? 1 - o : Math.min(1, age * 4);
-    const wide = cam.aspect > 1.45, push = still ? 0 : (beat % 2) * 1.1; zoom += ((wide ? 17.6 : 17.6 * Math.max(1, 1.12 / cam.aspect)) - push - zoom) * (1 - Math.exp(-dt * 1.4)); const a = still ? .08 : .08 + Math.sin(age * .16) * .16; cam.position.set(Math.sin(a) * zoom, 4.4 + Math.sin(age * .2) * .25, Math.cos(a) * zoom); cam.lookAt(0, 2.05, 0);
+    const push = still ? 0 : (beat % 2) * 1.1; zoom += (17.6 * Math.max(1, (over ? 1.85 : 1.12) / cam.aspect) - push - zoom) * (1 - Math.exp(-dt * 1.4)); const a = still ? .08 : .08 + Math.sin(age * .16) * .16; cam.position.set(Math.sin(a) * zoom, 4.4 + Math.sin(age * .2) * .25, Math.cos(a) * zoom); cam.lookAt(0, 2.05, 0);
     $('.dusk').style.opacity = g.userData.dusk || 0; r.render(scene, cam); });
   stage = { show(n) { r.domElement.setAttribute('aria-label', CH[n].alt); next = n; out = 0; } }; if (cur && k !== 0) stage.show(k);
 }
