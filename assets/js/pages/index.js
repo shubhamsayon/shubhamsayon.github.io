@@ -31,7 +31,7 @@ class Component extends DCLogic {
     const e = 1 - Math.pow(1 - s.t, 3);
     const done = s.q >= Q.length;
     const cq = done ? Q[0] : Q[s.q];
-    const ob = 'border-radius:999px;padding:11px 18px;font:500 15px Open Sans,sans-serif;cursor:pointer;';
+    const ob = 'border-radius:999px;padding:11px 18px;font:500 14px Open Sans,sans-serif;cursor:pointer;';
     return { ...this.themeVals(), statsRef: (el) => { this.statsEl = el; },
       n1: Math.round(10 * e), n2: Math.round(290 * e), n3: Math.round(50 * e),
       dotsW: Math.round(58 * e) * 10,
@@ -40,7 +40,7 @@ class Component extends DCLogic {
       shownText: s.plain ? P[s.pair][1] : P[s.pair][0],
       modeLabel: s.plain ? 'PLAIN ENGLISH' : 'JARGON',
       pairLabel: (s.pair + 1) + ' / 3',
-      textStyle: s.plain ? 'margin:18px 0 0;font-family:Montserrat,sans-serif;font-size:30px;line-height:1.3;color:var(--panel-ink);min-height:120px' : 'margin:18px 0 0;font-size:19px;line-height:1.6;color:var(--panel-mute);text-decoration:line-through;text-decoration-color:#6797A8;min-height:120px',
+      textStyle: s.plain ? 'margin:18px 0 0;font-family:Montserrat,sans-serif;font-size:25px;line-height:1.3;color:var(--panel-ink);min-height:120px' : 'margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--panel-mute);text-decoration:line-through;text-decoration-color:#6797A8;min-height:120px',
       toggleLabel: s.plain ? 'Show the jargon' : 'Translate it',
       toggle: () => this.setState({ plain: !s.plain, auto: false }),
       nextPair: () => this.setState({ pair: (s.pair + 1) % 3, plain: false, auto: false }),

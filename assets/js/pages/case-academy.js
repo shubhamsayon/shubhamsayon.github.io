@@ -21,7 +21,7 @@ class Component extends DCLogic {
       lanes: P.map((p, i) => { const on = sel === -1 || sel === i; return {
         name: p[0], count: p[2].length, pick: () => this.setState({ path: sel === i ? -1 : i }),
         wrap: 'flex:1 1 200px;min-width:0;background:' + (sel === i ? '#E3F1F5' : '#E4EFF3') + ';border-radius:16px;padding:12px;transition:opacity .2s;opacity:' + (on ? 1 : .4),
-        head: 'width:100%;display:flex;justify-content:space-between;align-items:center;border:none;border-radius:10px;padding:12px;cursor:pointer;font:600 15px Open Sans,sans-serif;' + (sel === i ? 'background:#4A7C8E;color:#fff' : 'background:var(--ink);color:var(--on-ink)'),
+        head: 'width:100%;display:flex;justify-content:space-between;align-items:center;border:none;border-radius:10px;padding:12px;cursor:pointer;font:600 14px Open Sans,sans-serif;' + (sel === i ? 'background:#4A7C8E;color:#fff' : 'background:var(--ink);color:var(--on-ink)'),
         mods: p[2].map((k) => ({ n: M[k][0], t: M[k][1] })) }; })
     };
   }

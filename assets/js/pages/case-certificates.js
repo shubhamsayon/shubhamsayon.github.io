@@ -21,7 +21,7 @@ class Component extends DCLogic {
     return { ...this.themeVals(),
       steps: P.map((x, i) => ({ label: x[0], tool: x[1], icon: x[2], pick: () => this.setState({ step: i }),
         wrap: 'background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;flex:1 1 0;min-width:0',
-        dot: 'width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 18px Open Sans,sans-serif;animation-delay:' + (i * 1) + 's;' + (i === s.step ? 'background:#4A7C8E;color:#fff;border:2px solid #6797A8' : 'background:var(--panel-box);color:var(--panel-ink);border:2px solid var(--panel-line)') })),
+        dot: 'width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 16px Open Sans,sans-serif;animation-delay:' + (i * 1) + 's;' + (i === s.step ? 'background:#4A7C8E;color:#fff;border:2px solid #6797A8' : 'background:var(--panel-box);color:var(--panel-ink);border:2px solid var(--panel-line)') })),
       stepNum: s.step + 1, stepText: P[s.step][3],
       fill: 'height:4px;border-radius:4px;background:#4A7C8E;transition:width .5s ease;width:' + Math.round(s.st / (S.length - 1) * 100) + '%',
       stages: S.map((x, i) => ({ label: x[0], pick: () => this.setState({ st: i }),
