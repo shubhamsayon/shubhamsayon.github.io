@@ -1,7 +1,7 @@
 /* Interactive logic for index.html. Renders the template in index.html. */
 class Component extends DCLogic {
   getTheme() { if (this.state && this.state.theme) return this.state.theme; if (this._t === undefined) { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {} if (!t) { try { t = 'light'; } catch (e) { t = 'light'; } } this._t = t; } return this._t; }
-  themeVals() { const d = this.getTheme() === 'dark'; return { themeVars: d ? '--bg:#14262D;--surface:#1D343D;--ink:#EAF5F8;--on-ink:#14262D;--muted:#A9C3CC;--muted2:#97B4BF;--body:#BFD3DA;--chip:#28424C;--chip2:#223A44;--line:#2F4A55;--line2:#426270;--tint:#2B4651;--acc:#A9CFDB' : '--bg:#fff;--surface:#FFF6F0;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F', themeLabel: d ? 'Light mode' : 'Dark mode', themeIcon: d ? '\u2600' : '\u263E', isDark: d ? 'true' : 'false', knobIcon: d ? '\u263E' : '\u2600', switchStyle: 'flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:' + (d ? '#4A7C8E' : '#2C4A55'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#243C46;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:' + (d ? '23px' : '3px'), toggleTheme: () => { const n = d ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', n); } catch (e) {} this.setState({ theme: n }); } }; }
+  themeVals() { const d = this.getTheme() === 'dark'; return { themeVars: d ? '--bg:#0D1F33;--surface:#12293E;--ink:#FAFAF9;--on-ink:#0D1F33;--muted:#A9BFD2;--muted2:#8FA9C0;--body:#BDD3DD;--chip:#1B3A54;--chip2:#16324A;--line:#24435E;--line2:#3B5D7C;--tint:#1B3F5E;--acc:#F79B33' : '--bg:#FAFAF9;--surface:#FFFFFF;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B', themeLabel: d ? 'Light mode' : 'Dark mode', themeIcon: d ? '\u2600' : '\u263E', isDark: d ? 'true' : 'false', knobIcon: d ? '\u263E' : '\u2600', switchStyle: 'flex-shrink:0;position:relative;width:46px;height:26px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:background .25s;background:' + (d ? '#4DABC4' : '#2C4459'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:#12293E;font-size:11px;line-height:20px;text-align:center;transition:left .25s;left:' + (d ? '23px' : '3px'), toggleTheme: () => { const n = d ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', n); } catch (e) {} this.setState({ theme: n }); } }; }
   constructor(p){ super(p); this.state = { t: 0, plain: false, pair: 0, auto: true, q: 0, picked: null }; }
   componentDidMount() {
     this.runCount = () => {
@@ -36,16 +36,16 @@ class Component extends DCLogic {
       n1: Math.round(10 * e), n2: Math.round(290 * e), n3: Math.round(50 * e),
       dotsW: Math.round(58 * e) * 10,
       blocks: Array.from({ length: 10 }, (_, i) => ({ style: 'transition:opacity .25s,transform .25s;opacity:' + (i < Math.round(10 * e) ? 1 : .16) + ';transform:' + (i < Math.round(10 * e) ? 'none' : 'scale(.7)') })),
-      ba1: 'background:var(--line);width:' + Math.round(100 * Math.min(1, e * 1.6)) + '%', ba2: 'background:#6797A8;width:' + Math.round(50 * e) + '%',
+      ba1: 'background:var(--line);width:' + Math.round(100 * Math.min(1, e * 1.6)) + '%', ba2: 'background:#E07820;width:' + Math.round(50 * e) + '%',
       shownText: s.plain ? P[s.pair][1] : P[s.pair][0],
       modeLabel: s.plain ? 'PLAIN ENGLISH' : 'JARGON',
       pairLabel: (s.pair + 1) + ' / 3',
-      textStyle: s.plain ? 'margin:18px 0 0;font-family:Montserrat,sans-serif;font-size:25px;line-height:1.3;color:var(--panel-ink);min-height:120px' : 'margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--panel-mute);text-decoration:line-through;text-decoration-color:#6797A8;min-height:120px',
+      textStyle: s.plain ? 'margin:18px 0 0;font-family:Montserrat,sans-serif;font-size:25px;line-height:1.3;color:var(--panel-ink);min-height:120px' : 'margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--panel-mute);text-decoration:line-through;text-decoration-color:#4DABC4;min-height:120px',
       toggleLabel: s.plain ? 'Show the jargon' : 'Translate it',
       toggle: () => this.setState({ plain: !s.plain, auto: false }),
       nextPair: () => this.setState({ pair: (s.pair + 1) % 3, plain: false, auto: false }),
       quizOn: !done, quizDone: done, quizLabel: done ? 'COMPLETE' : 'QUESTION ' + (s.q + 1) + ' OF 3',
-      qdots: Q.map((x, i) => ({ style: 'width:22px;height:6px;border-radius:6px;background:' + (i < s.q || done ? '#6797A8' : (i === s.q ? '#BFD9E1' : '#D8E6EB')) })),
+      qdots: Q.map((x, i) => ({ style: 'width:22px;height:6px;border-radius:6px;background:' + (i < s.q || done ? '#E07820' : (i === s.q ? '#BDD3DD' : '#E3EAEF')) })),
       question: cq[0],
       options: cq[1].map((o, i) => ({ label: o[0], pick: () => this.setState({ picked: i }),
         style: ob + (s.picked === i ? 'background:var(--ink);color:var(--on-ink);border:1.5px solid var(--ink)' : 'background:var(--surface);color:var(--ink);border:1.5px solid var(--line2)') })),

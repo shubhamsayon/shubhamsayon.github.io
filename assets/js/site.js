@@ -98,9 +98,11 @@
     if (!window.RoughNotation || el.hasAttribute('data-rn-done')) return;
     el.setAttribute('data-rn-done', '');
     var type = el.getAttribute('data-rn') || 'underline';
+    // on the navy gradient the marker is solid orange, so its words turn navy as it is drawn
+    var onNavy = type === 'highlight' && el.closest('.hero');
     window.RoughNotation.annotate(el, {
       type: type,
-      color: type === 'highlight' ? (document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(244,160,122,.3)' : 'rgba(250,176,140,.5)') : '#F29A72',
+      color: onNavy ? '#F79B33' : type === 'highlight' ? (document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(247,155,51,.3)' : 'rgba(247,155,51,.5)') : '#E07820',
       strokeWidth: type === 'highlight' ? 1 : 2.5,
       padding: type === 'circle' ? 8 : 3,
       iterations: 2,
@@ -111,13 +113,13 @@
   }
 
   var THEMES = {
-    light: '--bg:#fff;--surface:#FFF6F0;--ink:#243C46;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#FFE7DA;--acc:#3F6E7F',
-    dark: '--bg:#14262D;--surface:#1D343D;--ink:#EAF5F8;--on-ink:#14262D;--muted:#A9C3CC;--muted2:#97B4BF;--body:#BFD3DA;--chip:#28424C;--chip2:#223A44;--line:#2F4A55;--line2:#426270;--tint:#2B4651;--acc:#A9CFDB'
+    light: '--bg:#FAFAF9;--surface:#FFFFFF;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B',
+    dark: '--bg:#0D1F33;--surface:#12293E;--ink:#FAFAF9;--on-ink:#0D1F33;--muted:#A9BFD2;--muted2:#8FA9C0;--body:#BDD3DD;--chip:#1B3A54;--chip2:#16324A;--line:#24435E;--line2:#3B5D7C;--tint:#1B3F5E;--acc:#F79B33'
   };
   function syncTheme() {
     var t = 'light';
     try { t = localStorage.getItem('ss-theme') || ('light'); } catch (e) {}
-    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#14262D' : '#FFFFFF'));
+    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#0D1F33' : '#FAFAF9'));
     document.documentElement.setAttribute('data-theme', t);
   }
 

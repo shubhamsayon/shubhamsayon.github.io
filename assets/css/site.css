@@ -1,20 +1,27 @@
 /* Shared styles for every page. Page-specific styles live in each page's <style> block. */
 
-/* The menu and the larger blue panels: change these to recolour them */
-:root { --side: linear-gradient(180deg, #F6F9FA 0%, #EAF1F4 45%, #D9E6EB 100%); --side-ink: #243C46; --side-mute: #4B6672; --side-card: rgba(255,255,255,.75); --side-track: rgba(59,102,117,.2); --side-on: #3F6E7F;
-  --panel: #DBE8ED; --panel-ink: #243C46; --panel-mute: #43606B; --panel-acc: #3F6E7F; --panel-box: #F1F6F8; --panel-line: #86A9B6; }
-[data-theme=dark] { --side: linear-gradient(180deg, #263F47 0%, #1D3239 100%); --side-ink: #EAF5F8; --side-mute: #B9CDD4; --side-card: rgba(255,255,255,.09); --side-track: rgba(255,255,255,.18); --side-on: #3F6E7F;
-  --panel: #2B4A56; --panel-ink: #F5FAFB; --panel-mute: #DCEBF0; --panel-acc: #FFCDB3; --panel-box: #3A5966; --panel-line: #6F93A0; }
+/* Colour coding: warm white page, white cards, sky and navy panels, orange for actions and labels.
+   --side is the menu, --panel the larger feature panels. */
+:root { --side: #fff; --side-ink: #2C4459; --side-mute: #54708A; --side-card: #F1F5F8; --side-track: #DEE9EF; --side-on: linear-gradient(120deg, #0D1F33 0%, #17456B 100%); --edge: #E3EAEF;
+  --panel: #DEE9EF; --panel-ink: #12293E; --panel-mute: #42607C; --panel-acc: #9C4A08; --panel-box: #fff; --panel-line: #8FA9C0; }
+[data-theme=dark] { --side: #0A192A; --side-ink: #DEE9EF; --side-mute: #8FA9C0; --side-card: #12293E; --side-track: #24435E; --side-on: linear-gradient(120deg, #17456B 0%, #2E6E86 115%); --edge: #1B3A54;
+  --panel: #16324A; --panel-ink: #fff; --panel-mute: #BDD3DD; --panel-acc: #F79B33; --panel-box: #1B3F5E; --panel-line: #5B7A94; }
+:root { --grad: linear-gradient(160deg, #0D1F33 0%, #17456B 62%, #4FA8AC 160%); --grad-s: linear-gradient(120deg, #12293E 0%, #17456B 60%, #2E6E86 115%); }
+.navy { --panel: var(--grad); --panel-ink: #fff; --panel-mute: #DEE9EF; --panel-acc: #F79B33; --panel-line: rgba(255,255,255,.4); }
+.hero { --ink: #fff; --muted: #DEE9EF; --body: #DEE9EF; --acc: #F79B33; background: var(--grad); color: #fff; border-radius: 24px; padding: 40px 38px 34px; box-shadow: 0 26px 50px -30px rgba(13,31,51,.6); }
+[data-theme=dark] .hero, [data-theme=dark] .navy { box-shadow: 0 0 0 1px #24435E; }
+@media (max-width: 620px) { .hero { padding: 28px 20px 24px; border-radius: 20px; } }
+main [style*="background:var(--surface)"], main [style*="background: var(--surface)"] { box-shadow: 0 0 0 1px var(--edge); }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-size: 15px; }
 main { overflow-x: clip; }
 img, video { max-width: 100%; display: block; }
-::selection { background: rgba(250,176,140,.5); }
+::selection { background: rgba(247,155,51,.5); }
 
 /* Keyboard focus that is easy to see on light and dark backgrounds */
 a:focus-visible, button:focus-visible {
-  outline: 3px solid #6797A8;
+  outline: 3px solid #4DABC4;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -22,7 +29,7 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link for keyboard and screen-reader users */
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: #243C46; color: #fff; padding: 10px 14px; border-radius: 8px;
+  background: #12293E; color: #fff; padding: 10px 14px; border-radius: 8px;
   font: 600 13.5px 'Open Sans', system-ui, sans-serif; text-decoration: none;
 }
 .skip:focus { top: 12px; }
@@ -36,6 +43,7 @@ a:focus-visible, button:focus-visible {
 
 /* Hand-drawn highlights sit behind the text */
 [data-rn] { position: relative; }
+.hero [data-rn=highlight][data-rn-done] { color: #0D1F33; transition: color .5s; }
 .rough-annotation { pointer-events: none; }
 
 /* ---------- Responsive layout ---------- */
@@ -117,7 +125,6 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
 }
 
 
-/* The menu's edge and its white button stay visible on the pale gradient */
-aside { box-shadow: inset -1px 0 0 rgba(134,180,195,.28); }
-aside a[download] { box-shadow: 0 0 0 1.5px #BFD3DA; }
-.nav a:not(.on):hover { box-shadow: 0 0 0 1px rgba(134,180,195,.35); }
+/* The menu's edge and its white button stay visible on white */
+aside { box-shadow: inset -1px 0 0 var(--edge); }
+aside a[download] { box-shadow: 0 0 0 1.5px #BDD3DD; }
