@@ -21,7 +21,7 @@ node _build/prerender.mjs
 After an edit in `_build/3d`, rebuild the file that the pages load:
 
 ```bash
-npx esbuild@0.25.0 _build/3d/index.js --bundle --minify --format=iife --outfile=assets/js/3d.bundle.js
+npx esbuild@0.25.0 _build/3d/index.js --bundle --minify --loader:.webp=dataurl --format=iife --outfile=assets/js/3d.bundle.js
 ```
 
 The pages use plain scripts, not modules, so they also open straight from a folder. For a copy whose pages each work as a single file:

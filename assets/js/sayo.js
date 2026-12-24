@@ -8,12 +8,13 @@ class SayoGuide extends DCLogic {
       academy: ['This academy is live. The link is on the right.', 'Click a role in the learning map to highlight its path.', 'Every module ends the same way: watch, check, read, do.'],
       cert: ['Watch certificates flow through version 1.', 'Click each stage to follow the decision.', 'Here’s how he scored the providers.'],
       journey: ['Press play and sit back. Shubham tells it like a film.', 'Prefer to read? Switch to the storybook and turn the pages.'],
-      about: ['Meet Shubham. Scroll to follow his path.', 'Ready to talk? Email is the fastest way.']
+      about: ['Meet Shubham. Scroll to follow his path.', 'Three campuses, three Shubhams. Spot the graduation cap!'],
+      contact: ['Pick a day and a time. It shows in your own time zone.', 'In a hurry? Email is the fastest way.']
     };
     return T[this.props.page] || T.home;
   }
   componentDidMount() {
-    if (window.innerWidth > 720 && !/work|journey/.test(this.props.page)) this.t1 = setTimeout(() => { if (!this.state.hidden) this.setState({ open: true }); setTimeout(() => this.setState({ shown: true }), 30); this.t3 = setTimeout(() => { if (!this.touched) this.setState({ open: false, shown: false }); }, 7000); }, 1200);
+    if (window.innerWidth > 720 && !/work|journey|contact/.test(this.props.page)) this.t1 = setTimeout(() => { if (!this.state.hidden) this.setState({ open: true }); setTimeout(() => this.setState({ shown: true }), 30); this.t3 = setTimeout(() => { if (!this.touched) this.setState({ open: false, shown: false }); }, 7000); }, 1200);
     this.last = 0;
     this.onScroll = () => {
       const el = document.scrollingElement || document.documentElement;

@@ -16,6 +16,13 @@ function puppy() {
   return Object.assign(g, { head, tail });
 }
 const SET = {
+  // Contact page: waving hello while a paper plane loops around
+  hello(g) {
+    const a = new Avatar({ top: C.petrolM }), pl = group(), s = new THREE.Shape(); s.moveTo(-.34, -.24); s.lineTo(.42, 0); s.lineTo(-.34, .24); s.lineTo(-.2, 0); s.closePath();
+    pl.add(mesh(new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }), C.gold, { ink: .012 })); g.add(a.root, pl);
+    return { a, x: 0, tick(t) { a.pose({ L: [.98, 2.2 + Math.sin(t * 7) * .06, .35 + Math.cos(t * 7) * .12], R: [-.74, .98, .2], mood: t % 6 > 3.4 ? 'joy' : 'smile', talk: t % 6 < 1.8 }); a.tilt = [0, .05, Math.sin(t * 1.6) * .06];
+      const u = t * .9; pl.position.set(Math.cos(u) * 1.75, 2.5 + Math.sin(u * 2) * .7, Math.sin(u) * 1.3); pl.rotation.set(.5, 0, Math.atan2(Math.cos(u * 2) * 1.4, -Math.sin(u) * 1.75)); }, at: 4.2 };
+  },
   sketch(g) {
     const a = new Avatar({ top: C.petrolM }); at(a.root, -.72, 0, 0, .12); const b = at(props.board(1.35, 1.6, () => {}), 1.0, 1.35, .45, -.12); g.add(a.root, b, at(blob(1.3, .6, .22), 1.0, .012, .4)); b.add(mesh(slab(1.42, .16, .12, .05), C.petrolD, { pos: [0, .8, 0], ink: .01 }));
     const N = 240, geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(60)].map((_, i) => new THREE.Vector3(...heartAt(i / 60), .08)), true), N, .042, 10, true), line = mesh(geo, C.coral, { ink: 0 }), p = props.pencil(); b.add(line); g.add(p);
