@@ -1,29 +1,20 @@
-# Build folder (for editing the site)
+# Editing the site
 
-The pages in the folder above are generated from the files here. Edit these, then rebuild, so every copy of the text and every security fingerprint stays in step.
+The pages in the folder above are the source: edit them directly. (Before the December 2026 redesign they were generated from `_build/source`; that version is in the git history.)
 
-| Path | What it is |
+| To change | Edit |
 | --- | --- |
-| `source/*.dc.html` | One source file per page (Main = Home, Work, CaseAcademy, CaseCert, Projects, Courses, About, Journey) plus `Guide` (Sayo) |
-| `journey.py` | Generates `source/Journey.dc.html` (the animated story). Run it only if you change the story. |
-| `build.py` | Turns the sources into the finished pages one level up |
+| Words on a page | The template inside that page (`<script type="text/x-template" id="tpl-page">`), not the first-paint copy above it |
+| The journey story | The `<article>` list in `journey.html`. Story and Read views both take their words from it |
+| Case studies, projects, courses | The lists at the top of `assets/js/universe.js`, and the plain list in `work.html` |
+| The 3D character | `assets/js/avatar3d.js` |
+| The 3D journey scenes | `assets/js/scenes3d.js` (stills for the Read view: `assets/img/journey/`) |
+| Colours | The `--ink`, `--acc` and other values in each page's theme strings, and `assets/js/site.js` |
 
-## Rebuild
-
-Needs Python 3 and Node.js.
+After any edit to a page, refresh its first paint and security fingerprints (needs Node.js):
 
 ```bash
-cd _build
-python3 build.py        # rebuilds every page in the folder above
+node _build/prerender.mjs
 ```
 
-Then check the pages locally (`python3 -m http.server` in the site folder, open http://localhost:8000), commit and push.
-
-## Add a page
-
-1. Copy the closest `source/*.dc.html` to a new name and edit it.
-2. Add it to the `PAGES` list (and the menu links in `LINKS`) in `build.py`.
-3. Add a menu link to the sidebar in every source page.
-4. Rebuild.
-
-Easiest of all: ask Claude (connected to this repository) to do it. It can read this folder, make the change, rebuild and test.
+Then check locally with `python3 -m http.server`, commit and push.

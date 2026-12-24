@@ -100,7 +100,7 @@
     var type = el.getAttribute('data-rn') || 'underline';
     window.RoughNotation.annotate(el, {
       type: type,
-      color: type === 'highlight' ? 'rgba(229,83,31,.22)' : '#E5531F',
+      color: type === 'highlight' ? 'rgba(46,138,163,.22)' : '#16809C',
       strokeWidth: type === 'highlight' ? 1 : 2.5,
       padding: type === 'circle' ? 8 : 3,
       iterations: 2,
@@ -111,13 +111,13 @@
   }
 
   var THEMES = {
-    light: '--bg:#EEF2F6;--surface:#fff;--ink:#0F172A;--on-ink:#fff;--muted:#475569;--muted2:#5B6676;--body:#334155;--chip:#F1F5F9;--chip2:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--tint:#FFF1EB;--acc:#B93D12',
-    dark: '--bg:#0B1120;--surface:#141D2F;--ink:#E8EDF5;--on-ink:#0B1120;--muted:#A6B3C7;--muted2:#8D9BB1;--body:#CBD5E1;--chip:#1C2740;--chip2:#18223A;--line:#26324A;--line2:#34425C;--tint:#2B1B14;--acc:#FF8A5C'
+    light: '--bg:#fff;--surface:#F1F7F9;--ink:#0B2A35;--on-ink:#fff;--muted:#43606B;--muted2:#526C77;--body:#2C4A55;--chip:#E4EFF3;--chip2:#F5FAFB;--line:#D8E6EB;--line2:#BFD3DA;--tint:#E3F1F5;--acc:#0B5468',
+    dark: '--bg:#04202A;--surface:#0A303D;--ink:#EAF5F8;--on-ink:#04202A;--muted:#A9C3CC;--muted2:#8DABB6;--body:#BFD3DA;--chip:#123C4A;--chip2:#0E3542;--line:#174554;--line2:#25596A;--tint:#0F3F4E;--acc:#8FD3E2'
   };
   function syncTheme() {
     var t = 'light';
-    try { t = localStorage.getItem('ss-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
-    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#0B1120' : '#EEF2F6'));
+    try { t = localStorage.getItem('ss-theme') || ('light'); } catch (e) {}
+    document.documentElement.setAttribute('style', THEMES[t] + ';color-scheme:' + t + ';background:' + (t === 'dark' ? '#04202A' : '#FFFFFF'));
     document.documentElement.setAttribute('data-theme', t);
   }
 

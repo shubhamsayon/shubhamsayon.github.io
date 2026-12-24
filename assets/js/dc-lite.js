@@ -121,6 +121,7 @@
       root.morphdom(el, '<div>' + html + '</div>', {
         childrenOnly: true,
         onBeforeElUpdated: function (from, to) {
+          if (from.hasAttribute && from.hasAttribute('data-island')) return false; // drawn by its own module
           if (from.classList && from.classList.contains('rv-in')) to.classList.add('rv-in');
           if (from.hasAttribute && from.hasAttribute('data-rn-done')) to.setAttribute('data-rn-done', '');
           if (from.hasAttribute && from.hasAttribute('data-fx')) to.setAttribute('data-fx', '1');

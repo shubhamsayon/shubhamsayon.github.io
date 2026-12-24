@@ -4,11 +4,11 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 main { overflow-x: clip; }
 img, video { max-width: 100%; display: block; }
-::selection { background: rgba(229, 83, 31, .25); }
+::selection { background: rgba(46, 138, 163, .25); }
 
 /* Keyboard focus that is easy to see on light and dark backgrounds */
 a:focus-visible, button:focus-visible {
-  outline: 3px solid #E5531F;
+  outline: 3px solid #16809C;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -16,8 +16,8 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link for keyboard and screen-reader users */
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: #0F172A; color: #fff; padding: 10px 14px; border-radius: 8px;
-  font: 600 14px Inter, system-ui, sans-serif; text-decoration: none;
+  background: #0B2A35; color: #fff; padding: 10px 14px; border-radius: 8px;
+  font: 600 14px 'Open Sans', system-ui, sans-serif; text-decoration: none;
 }
 .skip:focus { top: 12px; }
 
@@ -42,8 +42,6 @@ a:focus-visible, button:focus-visible {
   main#content { max-width: 1440px; }
 }
 
-/* Home: the five steps share one row whenever there is room */
-.steps5 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 14px !important; }
 
 /* Build vs buy: the decision flow turns vertical when its card is narrow */
 .cq { container-type: inline-size; }
@@ -76,7 +74,7 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
   main h1 { font-size: 38px !important; }
   main { padding: 22px 18px 96px !important; }
   aside { max-width: none !important; min-width: 0 !important; flex-basis: 100% !important; box-sizing: border-box; padding: 14px 16px !important; gap: 12px !important; }
-  aside nav { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); min-width: 0; max-width: 100%; gap: 6px !important; }
+  aside nav { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 0; max-width: 100%; gap: 6px !important; }
   aside nav a { justify-content: center; text-align: center; white-space: normal; line-height: 1.2; padding: 8px 6px !important; font-size: 13.5px; min-height: 38px; box-sizing: border-box; }
   aside nav a > span, aside nav a > svg { display: none; }
   aside div[style*="border-radius:14px;padding:16px"] { display: none !important; }
@@ -89,7 +87,7 @@ section[aria-label^="Version 1"] { container-type: inline-size; }
 @media (max-width: 520px) {
   main h1 { font-size: 32px !important; }
   main h2 { font-size: 24px !important; }
-  aside nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  aside nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   aside nav a { padding: 8px 4px !important; font-size: 13px; }
   /* Roomy desktop cards get tighter padding */
   main section[style*="padding:30px"], main section[style*="padding:32px"], main section[style*="padding:28px"] { padding: 20px 16px !important; }
