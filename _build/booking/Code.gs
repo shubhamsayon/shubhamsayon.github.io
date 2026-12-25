@@ -1,95 +1,140 @@
 /**
- * Books meetings from the Contact page of shubhamsayon.com into Google Calendar, with a Google Meet link.
+ * Handles call requests from the Contact page of shubhamsayon.com.
+ * A visitor suggests a time. Shubham gets an email with a link to accept or decline it. Accepting creates the
+ * Google Calendar event with a Google Meet link and invites the visitor. Declining sends a short, polite email.
  * It runs inside Shubham's own Google account, so no password, key or token is needed here or on the website.
  * Setup steps: _build/booking/README.md
+ *
+ * Functions whose names end in "_" can't be called from a web page. Keep that ending on every new helper.
  */
 const OWNER = 'shubhamsayon@gmail.com';
+const CONTACT = 'https://shubhamsayon.com/contact.html';
 const TZ = 'Asia/Kolkata';
-// Weekly hours in India time (day 0 is Sunday). Keep them the same as in assets/js/booking.js.
-const HOURS = { days: [1, 2, 3, 4, 5], from: 18.5, to: 21.5, minutes: 30, noticeHours: 12, aheadDays: 30 };
-const LIMIT = { perDay: 12, perPerson: 2 };           // bookings accepted in 24 hours
+const MINUTES = 30;
+const LIMIT = { perDay: 12, perPerson: 2 };           // requests accepted in 24 hours
 const TOPICS = ['A role', 'A project', 'Training or docs', 'Just a chat'];
-const HOUR = 3600e3, DAY = 24 * HOUR, IST = 5.5 * HOUR;
+const HOUR = 3600e3, DAY = 24 * HOUR;
 
-/** The website asks for open times. It gets start times only, never what is in the calendar. */
-function doGet() {
-  try { return reply({ ok: true, slots: openSlots() }); } catch (e) { console.error(e); return reply({ ok: false, error: 'server' }); }
-}
-
-/** The website sends a booking. */
+/** The website sends a request. */
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
-    if (!e || !e.postData || e.postData.length > 4000) return reply({ ok: false, error: 'invalid' });
-    const b = check(JSON.parse(e.postData.contents));
-    if (!b) return reply({ ok: false, error: 'invalid' });
-    if (!lock.tryLock(15000)) return reply({ ok: false, error: 'busy' });      // one booking at a time
-    const log = recent();
-    if (log.length >= LIMIT.perDay || log.filter(x => x.who === b.who).length >= LIMIT.perPerson) return reply({ ok: false, error: 'busy' });
-    if (openSlots().indexOf(b.start) < 0) return reply({ ok: false, error: 'taken' });
-    const ev = book(b);
-    log.push({ at: Date.now(), who: b.who });
-    PropertiesService.getScriptProperties().setProperty('log', JSON.stringify(log));
-    try { tellOwner(b, ev); } catch (err) { console.error(err); }              // the meeting is already in the calendar
-    return reply({ ok: true });
+    if (!e || !e.postData || e.postData.length > 4000) return json_({ ok: false, error: 'invalid' });
+    const r = check_(JSON.parse(e.postData.contents));
+    if (!r) return json_({ ok: false, error: 'invalid' });
+    if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy' });
+    const store = PropertiesService.getScriptProperties(), log = tidy_(store);
+    if (log.length >= LIMIT.perDay || log.filter(x => x.who === r.who).length >= LIMIT.perPerson) return json_({ ok: false, error: 'busy' });
+    const id = Utilities.getUuid();
+    store.setProperty('r_' + id, JSON.stringify(r));
+    try { tellOwner_(id, r); } catch (err) { store.deleteProperty('r_' + id); throw err; }   // not delivered: the visitor is told to email
+    log.push({ at: Date.now(), who: r.who });
+    store.setProperty('log', JSON.stringify(log));
+    return json_({ ok: true });
   } catch (err) {
     console.error(err);
-    return reply({ ok: false, error: 'server' });                               // no internal details leave the script
+    return json_({ ok: false, error: 'server' });                               // no internal details leave the script
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** The link in Shubham's email opens this page. Opening it decides nothing: mail scanners open links too. */
+function doGet(e) {
+  const id = String((e && e.parameter && e.parameter.r) || ''), r = load_(id);
+  if (!r) return page_('<h1>Nothing to answer here</h1><p>This request was already answered, or its time has passed.</p>');
+  let busy = null; try { busy = busy_(r.start); } catch (err) { console.error(err); }
+  const row = (k, v) => v ? '<dt>' + k + '</dt><dd>' + esc_(v) + '</dd>' : '';
+  return page_('<h1>' + esc_(r.name) + ' would like a call</h1><dl>' + row('When', when_(r.start, TZ) + ' (India time)') + (r.zone && r.zone !== TZ ? row('For them', when_(r.start, r.zone)) : '') +
+    row('Email', r.email) + row('About', r.topic) + row('Note', r.note) + row('Your calendar', busy === null ? 'Could not be checked' : busy ? 'You already have something at this time' : 'Free at this time') + '</dl>' +
+    '<label>Message to them if you decline (optional)<textarea id="n" rows="3" maxlength="500" placeholder="For example: could we do Thursday at the same time?"></textarea></label>' +
+    '<p id="s" role="status"></p><p id="b"><button class="y" data-c="accept">Accept and send the Meet invite</button> <button data-c="decline">Decline</button></p>' +
+    '<script>var B=document.querySelectorAll("button"),s=document.getElementById("s");function lock(v){B.forEach(function(b){b.disabled=v})}' +
+    'B.forEach(function(b){b.onclick=function(){lock(true);s.textContent="Working…";google.script.run.withSuccessHandler(function(r){s.textContent=r.text;if(r.done)document.getElementById("b").remove();else lock(false)})' +
+    '.withFailureHandler(function(){s.textContent="That didn\'t work. Please try again.";lock(false)}).decide(' + JSON.stringify(id) + ',b.dataset.c,document.getElementById("n").value)}})</script>');
+}
+
+/** Called by the buttons on that page. It works only with the unguessable id from the email, and only once. */
+function decide(id, choice, note) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return { done: false, text: 'Busy. Please try again.' };
+  try {
+    const r = load_(id);
+    if (!r) return { done: true, text: 'This request was already answered, or its time has passed.' };
+    if (choice === 'accept') invite_(r);
+    else if (choice === 'decline') decline_(r, clean_(note, 500));
+    else return { done: false, text: 'Please choose Accept or Decline.' };
+    PropertiesService.getScriptProperties().deleteProperty('r_' + id);
+    return { done: true, text: choice === 'accept' ? 'Done. The call is in your calendar, and ' + r.name + ' has the invite.' : 'Done. ' + r.name + ' has been told that this time doesn’t work.' };
+  } catch (err) {
+    console.error(err);
+    return { done: false, text: 'That didn’t work. Please try again.' };
   } finally {
     lock.releaseLock();
   }
 }
 
 /** Accepts only the fields it expects, in the shape it expects. Returns null for anything else. */
-function check(d) {
+function check_(d) {
   if (!d || typeof d !== 'object' || d.website || !(d.took > 3000)) return null;  // filled-in trap field or too fast: a bot
   if (/https?:|www\.|\/|\w\.\w{2,}/i.test(String(d.name))) return null;          // a link instead of a name
-  const line = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
-  const name = line(d.name, 60).replace(/[^\p{L}\p{M} .'’-]/gu, '').trim();
-  const email = line(d.email, 120).toLowerCase(), start = Number(d.start);
-  if (name.length < 2 || !Number.isInteger(start) || !/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]{2,}$/.test(email)) return null;
+  const name = clean_(d.name, 60).replace(/[^\p{L}\p{M} .'’-]/gu, '').trim();
+  const email = clean_(d.email, 120).toLowerCase(), start = Number(d.start), now = Date.now();
+  if (name.length < 2 || !/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]{2,}$/.test(email)) return null;
+  if (!Number.isInteger(start) || start % (15 * 60e3) || start < now + 11 * HOUR || start > now + 33 * DAY) return null;
   const who = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email)).slice(0, 16);
-  return { name, email, start, who, topic: TOPICS.indexOf(d.topic) < 0 ? '' : d.topic, note: String(d.note == null ? '' : d.note).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, 600) };
+  return { name, email, start, who, zone: /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){1,2}$/.test(d.zone) ? d.zone : '', topic: TOPICS.indexOf(d.topic) < 0 ? '' : d.topic, note: clean_(d.note, 600) };
 }
+function clean_(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n); }
+function esc_(v) { return String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
+function when_(ms, zone) { return Utilities.formatDate(new Date(ms), zone, "EEEE, d MMMM 'at' h:mm a"); }
 
-function openSlots() {
-  const now = Date.now(), day0 = Math.floor((now + IST) / DAY) * DAY - IST, len = HOURS.minutes * 60e3, all = [];
-  for (let d = 0; d <= HOURS.aheadDays; d++) {
-    const base = day0 + d * DAY;
-    if (HOURS.days.indexOf(new Date(base + IST).getUTCDay()) < 0) continue;
-    for (let t = base + HOURS.from * HOUR; t + len <= base + HOURS.to * HOUR; t += len) if (t > now + HOURS.noticeHours * HOUR) all.push(t);
-  }
-  if (!all.length) return all;
-  const q = Calendar.Freebusy.query({ timeMin: new Date(all[0]).toISOString(), timeMax: new Date(all[all.length - 1] + len).toISOString(), items: [{ id: 'primary' }] }).calendars.primary;
+function load_(id) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const r = JSON.parse(PropertiesService.getScriptProperties().getProperty('r_' + id) || 'null');
+  return r && r.start > Date.now() ? r : null;
+}
+/** Deletes requests whose time has passed. Returns the last 24 hours of the request log. */
+function tidy_(store) {
+  const all = store.getProperties(), now = Date.now();
+  Object.keys(all).forEach(k => { if (k.slice(0, 2) === 'r_' && JSON.parse(all[k]).start < now) store.deleteProperty(k); });
+  return JSON.parse(all.log || '[]').filter(x => x.at > now - DAY);
+}
+function busy_(start) {
+  const q = Calendar.Freebusy.query({ timeMin: new Date(start).toISOString(), timeMax: new Date(start + MINUTES * 60e3).toISOString(), items: [{ id: 'primary' }] }).calendars.primary;
   if (q.errors && q.errors.length) throw new Error('Calendar not readable');
-  const busy = (q.busy || []).map(b => [Date.parse(b.start), Date.parse(b.end)]);
-  return all.filter(t => !busy.some(b => t < b[1] && t + len > b[0]));
+  return (q.busy || []).length > 0;
 }
 
-function book(b) {
-  const when = t => ({ dateTime: new Date(t).toISOString(), timeZone: TZ });
+function tellOwner_(id, r) {
+  MailApp.sendEmail({ to: OWNER, replyTo: r.email, subject: 'Call request: ' + r.name + ', ' + when_(r.start, TZ),
+    body: [r.name + ' would like a 30-minute call.', '', 'When: ' + when_(r.start, TZ) + ' (India time)', 'Email: ' + r.email, 'About: ' + (r.topic || 'not given'), 'Note: ' + (r.note || 'none'), '',
+      'Accept or decline: ' + ScriptApp.getService().getUrl() + '?r=' + id, '', 'Nothing is sent to ' + r.name + ' until you choose. Keep this link to yourself.'].join('\n') });
+}
+function invite_(r) {
+  const t = ms => ({ dateTime: new Date(ms).toISOString(), timeZone: TZ });
   return Calendar.Events.insert({
-    summary: 'Call: ' + b.name + ' and Shubham Sayon',
-    description: 'Booked on shubhamsayon.com. Reply to this invite if you need to change the time.',   // the visitor's note stays out of the invite
-    start: when(b.start), end: when(b.start + HOURS.minutes * 60e3),
-    attendees: [{ email: b.email, displayName: b.name }],
+    summary: 'Call: ' + r.name + ' and Shubham Sayon',
+    description: 'Requested on shubhamsayon.com. Reply to this invite if you need to change the time.',   // the visitor's note stays out of the invite
+    start: t(r.start), end: t(r.start + MINUTES * 60e3),
+    attendees: [{ email: r.email, displayName: r.name }],
     guestsCanInviteOthers: false,
     conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
     reminders: { useDefault: true },
   }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
 }
-
-function tellOwner(b, ev) {
-  const at = Utilities.formatDate(new Date(b.start), TZ, "EEEE, d MMMM 'at' h:mm a");
-  MailApp.sendEmail({ to: OWNER, replyTo: b.email, subject: 'New meeting: ' + b.name + ', ' + at,
-    body: [b.name + ' booked a call from your website.', '', 'When: ' + at + ' (India time)', 'Email: ' + b.email, 'About: ' + (b.topic || 'not given'), 'Note: ' + (b.note || 'none'), '', 'Google Meet: ' + (ev.hangoutLink || 'open the calendar event'), 'Calendar: ' + ev.htmlLink].join('\n') });
+function decline_(r, note) {
+  MailApp.sendEmail({ to: r.email, replyTo: OWNER, name: 'Shubham Sayon', subject: 'About your call request',
+    body: ['Hi ' + r.name + ',', '', 'Thank you for asking for a call. Unfortunately I can’t make ' + when_(r.start, r.zone || TZ) + (r.zone ? ' (your time).' : ' (India time).'), note ? '\n' + note : '', '',
+      'You can reply to this email or suggest another time here: ' + CONTACT, '', 'Shubham'].join('\n') });
 }
 
-function recent() {
-  const l = JSON.parse(PropertiesService.getScriptProperties().getProperty('log') || '[]');
-  return l.filter(x => x.at > Date.now() - DAY);
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function page_(html) {
+  return HtmlService.createHtmlOutput('<style>body{font:16px/1.5 "Open Sans",Arial,sans-serif;color:#12283d;max-width:560px;margin:40px auto;padding:0 20px}h1{font-size:24px}dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{color:#4b6478}dd{margin:0;font-weight:600;overflow-wrap:anywhere}' +
+    'label{display:block;margin-top:22px}textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;font:inherit;border:1.5px solid #6b8294;border-radius:10px}button{font:inherit;font-weight:700;padding:11px 20px;margin:0 8px 8px 0;border-radius:99px;border:1.5px solid #6b8294;background:#fff;cursor:pointer}.y{background:#15395b;border-color:#15395b;color:#fff}button:disabled{opacity:.5}</style>' + html)
+    .setTitle('Call request').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
-function reply(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
-/** Run this once from the editor: it asks for the permissions and lists the next open times. */
-function setup() { console.log(openSlots().slice(0, 10).map(t => Utilities.formatDate(new Date(t), TZ, 'EEE d MMM, h:mm a')).join('\n') || 'No open times'); }
+/** Run this once from the editor: it asks for the permissions and checks that the calendar can be read. */
+function setup() { busy_(Date.now()); console.log('Ready. The calendar can be read. Emails left today: ' + MailApp.getRemainingDailyQuota()); }

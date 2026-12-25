@@ -7,9 +7,9 @@ class SayoGuide extends DCLogic {
       work: ['Three worlds, one page. Click an orb to fly in.', 'Drag the rings to spin them, or pull a book off the shelf.'],
       academy: ['This academy is live. The link is on the right.', 'Click a role in the learning map to highlight its path.', 'Every module ends the same way: watch, check, read, do.'],
       cert: ['Watch certificates flow through version 1.', 'Click each stage to follow the decision.', 'Here’s how he scored the providers.'],
-      journey: ['Press play and sit back. Shubham tells it like a film.', 'Prefer to read? Switch to the storybook and turn the pages.'],
-      about: ['Meet Shubham. Scroll to follow his path.', 'Three campuses, three Shubhams. Spot the graduation cap!'],
-      contact: ['Pick a day and a time. It shows in your own time zone.', 'In a hurry? Email is the fastest way.']
+      journey: ['Sit back. Shubham tells it like a film.', 'Prefer to read? Switch to the storybook and turn the pages.'],
+      about: ['Meet Shubham. Scroll to follow his path.', 'Point at a floor and Shubham takes the lift there.', 'Three campuses, three Shubhams. Spot the graduation cap!'],
+      contact: ['Suggest a day and a time. Shubham confirms by email.', 'In a hurry? Email is the fastest way.']
     };
     return T[this.props.page] || T.home;
   }

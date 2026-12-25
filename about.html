@@ -65,6 +65,15 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 @media (max-width:620px){.path{display:block;margin-top:34px}.path-l{display:none}.path h2{padding:0}.path-hub{width:auto;display:flex;align-items:center;gap:22px;text-align:left;padding:14px 0 26px 14px}.path-hub span{width:58px;height:58px;margin:0;box-shadow:0 0 0 10px rgba(224,120,32,.11);animation:none}.path-hub svg{width:27px;height:27px}.path-hub b{position:static}.path-hub small{position:static;order:3;margin-left:-14px}
 .path-c{position:relative;padding-left:30px;margin-left:43px;padding-left:26px}.path-c::before{content:'';position:absolute;left:0;top:-26px;bottom:calc(10% - 3px);width:2px;background:var(--line2)}.path-c li{position:relative;padding-right:12px}.path-c li::before{content:'';position:absolute;right:100%;top:50%;width:26px;height:2px;background:var(--line2)}.path-c{margin-left:42px}}
 @media (max-width:400px){.path-c{margin-left:28px;padding-left:18px}.path-c li::before{width:18px}.path-hub{padding-left:0}}
+/* skill stack: each row lines up with its floor of the building */
+.skills{margin-top:52px}.skills h2{font:700 25px/1.2 Montserrat,sans-serif;margin:8px 0 0}.skills h2 em{color:#E07820}
+.sk-in{display:flex;gap:0;justify-content:center;margin-top:14px}.tower{flex:none;width:396px;aspect-ratio:640/1135;cursor:pointer}.tower img,.tower canvas{display:block;width:100%;height:100%}
+.skills ol{list-style:none;margin:0;padding:0;flex:0 1 470px;min-width:0;height:702px;box-sizing:border-box;padding:95px 0 31px;display:grid;grid-template-rows:repeat(5,1fr)}
+.skills li{position:relative;padding:0 0 0 74px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.skills li::before{content:'';position:absolute;left:0;top:50%;width:46px;border-top:2.5px dotted var(--line2);transition:border-color .3s}
+.skills li b{position:absolute;left:34px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--ink);font:700 13px/28px Montserrat,sans-serif;text-align:center;transition:.3s}
+.skills h3{font:700 16px/1.3 Montserrat,sans-serif;margin:0}.skills p{margin:3px 0 4px;font-size:13.5px;line-height:1.5;color:var(--muted)}.skills li a{font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none}.skills li a:hover{text-decoration:underline}
+.skills li.on::before{border-color:#F79B33}.skills li.on b{background:#E07820;color:#fff;transform:scale(1.14)}
+@media (max-width:1040px){.sk-in{flex-direction:column;align-items:center}.tower{width:min(300px,72vw)}.skills ol{height:auto;flex:none;width:100%;max-width:520px;padding:14px 0 0;gap:18px;grid-template-rows:none}.skills li{padding:0 0 0 44px}.skills li::before{display:none}.skills li b{left:0;top:0;margin-top:-3px}}
 /* education: three campuses on one road */
 .edu{margin-top:52px}.edu-t{text-align:center}.edu-k{font:600 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--acc)}.edu h2{font:700 25px/1.2 Montserrat,sans-serif;margin:8px 0 0}.edu h2 em{color:#E07820}
 .edu ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
@@ -128,8 +137,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <div style="--surface:#fff;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B;flex:3 1 460px;min-width:0;aspect-ratio:16/9;border-radius:16px;background:var(--panel);border:2px dashed var(--panel-line);box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--panel-mute);text-align:center">
 <span style="position:absolute;left:16px;top:14px;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">INTRO · ~1:00</span>
 <button class="pulse" aria-label="Play intro video" style="width:68px;height:68px;border-radius:50%;border:none;background:#E07820;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></button>
-<span style="color:var(--panel-ink);font-weight:600">[Your intro video goes here]</span>
-<span style="font-size:13px">16:9 · 60–90 seconds · swap this frame for your video file</span>
+<span style="color:var(--panel-ink);font-weight:600">My intro video is on its way</span>
+<span style="font-size:13px">Check back soon. Until then, my journey is one click away.</span>
 </div>
 <div style="flex:2 1 260px;min-width:0">
 <div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--acc)">INTRO VIDEO</div>
@@ -146,11 +155,23 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <ol class="path-c"><li style="--i:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01M11 7.500h6M11 16.500h6"/></svg></span><div><b>IT support</b><small>TCS</small></div><time>2016–18</time></li><li style="--i:1"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span><div><b>Python author</b><small>Finxter</small></div><time>2020–23</time></li><li style="--i:2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7.500 9.500h9M7.500 13h6"/></svg></span><div><b>Customer content</b><small>MoneyView</small></div><time>2023</time></li><li style="--i:3"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="M15 10.500l6-3v9l-6-3"/></svg></span><div><b>Ops &amp; content</b><small>SocialVoice</small></div><time>2023–24</time></li><li style="--i:4"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/></svg></span><div><b>Customer education</b><small>PossibleNOW</small></div><time>2025–now</time></li></ol>
 </section>
 
+<section class="skills" aria-labelledby="sk-h">
+<div class="edu-t"><div class="edu-k">SKILL STACK · FROM THE GROUND UP</div><h2 id="sk-h">Five floors, all <em>lived in</em></h2></div>
+<div class="sk-in"><div class="tower" data-skills data-island role="img" aria-label="Animation: a five-floor building with one skill on each floor. Shubham rides the lift from floor to floor"><img src="assets/img/skills-tower.webp" alt="" width="640" height="1135"></div>
+<ol reversed data-island>
+<li><b>5</b><h3>Product</h3><p>Requirements and user stories, information architecture, AI-assisted prototyping, vendor evaluation</p><a href="case-certificates.html">Build or buy: a certificates decision →</a></li>
+<li><b>4</b><h3>AI and automation</h3><p>AI-assisted development with Claude, prompt engineering, Make, Tally, Power Automate</p><a href="case-certificates.html">Certificates that send themselves →</a></li>
+<li><b>3</b><h3>Video</h3><p>Scripting, on-camera presenting, Camtasia, AI voiceover, Velo, InVideo</p><a href="work.html#courses">My video courses →</a></li>
+<li><b>2</b><h3>Developer and product education</h3><p>Learning paths and curriculum, tutorials, courses, assessments, docs and help centers</p><a href="case-academy.html">The 10-module academy I built →</a></li>
+<li><b>1</b><h3>Technical</h3><p>Python, HTML, Markdown, Theneo, WordPress</p><a href="https://blog.finxter.com/author/shubham/" target="_blank" rel="noopener">~290 Python tutorials ↗</a></li>
+</ol></div>
+</section>
+
 <section class="edu" aria-labelledby="edu-h">
 <div class="edu-t"><div class="edu-k">EDUCATION · STILL ENROLLED</div><h2 id="edu-h">Three campuses, one lifelong <em>student</em></h2></div>
 <ol>
-<li><div class="campus" data-campus="school" data-island role="img" aria-label="Animation: a school building with the school crest, and a young Shubham waving with his bag on"><img src="assets/img/campus-school.webp" alt="" width="760" height="680"></div>
-<div class="edu-i"><b class="edu-n">1</b><h3>School</h3><p>Up to Class XII</p></div></li>
+<li><div class="campus" data-campus="school" data-island role="img" aria-label="Animation: a school building with the De Nobili School crest, and a young Shubham waving with his bag on"><img src="assets/img/campus-school.webp" alt="" width="760" height="680"></div>
+<div class="edu-i"><b class="edu-n">1</b><time>2000 – 2012</time><h3>School, up to Class XII</h3><p>De Nobili School, C.F.R.I</p></div></li>
 <li><div class="campus" data-campus="uem" data-island role="img" aria-label="Animation: an engineering college with the UEM logo and turning gears, and Shubham typing on a laptop"><img src="assets/img/campus-uem.webp" alt="" width="760" height="680"></div>
 <div class="edu-i"><b class="edu-n">2</b><time>2012 – 2016</time><h3>B.Tech, Computer Science and Engineering</h3><p>University of Engineering and Management, Jaipur</p></div></li>
 <li><div class="campus" data-campus="iit" data-island role="img" aria-label="Animation: a domed university building with the IIT Patna seal, and Shubham in a graduation cap"><img src="assets/img/campus-iit.webp" alt="" width="760" height="680"></div>
@@ -246,8 +267,8 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <div style="--surface:#fff;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B;flex:3 1 460px;min-width:0;aspect-ratio:16/9;border-radius:16px;background:var(--panel);border:2px dashed var(--panel-line);box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--panel-mute);text-align:center">
 <span style="position:absolute;left:16px;top:14px;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">INTRO · ~1:00</span>
 <button class="pulse" aria-label="Play intro video" style="width:68px;height:68px;border-radius:50%;border:none;background:#E07820;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></button>
-<span style="color:var(--panel-ink);font-weight:600">[Your intro video goes here]</span>
-<span style="font-size:13px">16:9 · 60–90 seconds · swap this frame for your video file</span>
+<span style="color:var(--panel-ink);font-weight:600">My intro video is on its way</span>
+<span style="font-size:13px">Check back soon. Until then, my journey is one click away.</span>
 </div>
 <div style="flex:2 1 260px;min-width:0">
 <div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--acc)">INTRO VIDEO</div>
@@ -264,11 +285,23 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 <ol class="path-c"><li style="--i:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01M11 7.500h6M11 16.500h6"/></svg></span><div><b>IT support</b><small>TCS</small></div><time>2016–18</time></li><li style="--i:1"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span><div><b>Python author</b><small>Finxter</small></div><time>2020–23</time></li><li style="--i:2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7.500 9.500h9M7.500 13h6"/></svg></span><div><b>Customer content</b><small>MoneyView</small></div><time>2023</time></li><li style="--i:3"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="M15 10.500l6-3v9l-6-3"/></svg></span><div><b>Ops &amp; content</b><small>SocialVoice</small></div><time>2023–24</time></li><li style="--i:4"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/></svg></span><div><b>Customer education</b><small>PossibleNOW</small></div><time>2025–now</time></li></ol>
 </section>
 
+<section class="skills" aria-labelledby="sk-h">
+<div class="edu-t"><div class="edu-k">SKILL STACK · FROM THE GROUND UP</div><h2 id="sk-h">Five floors, all <em>lived in</em></h2></div>
+<div class="sk-in"><div class="tower" data-skills data-island role="img" aria-label="Animation: a five-floor building with one skill on each floor. Shubham rides the lift from floor to floor"><img src="assets/img/skills-tower.webp" alt="" width="640" height="1135"></div>
+<ol reversed data-island>
+<li><b>5</b><h3>Product</h3><p>Requirements and user stories, information architecture, AI-assisted prototyping, vendor evaluation</p><a href="case-certificates.html">Build or buy: a certificates decision →</a></li>
+<li><b>4</b><h3>AI and automation</h3><p>AI-assisted development with Claude, prompt engineering, Make, Tally, Power Automate</p><a href="case-certificates.html">Certificates that send themselves →</a></li>
+<li><b>3</b><h3>Video</h3><p>Scripting, on-camera presenting, Camtasia, AI voiceover, Velo, InVideo</p><a href="work.html#courses">My video courses →</a></li>
+<li><b>2</b><h3>Developer and product education</h3><p>Learning paths and curriculum, tutorials, courses, assessments, docs and help centers</p><a href="case-academy.html">The 10-module academy I built →</a></li>
+<li><b>1</b><h3>Technical</h3><p>Python, HTML, Markdown, Theneo, WordPress</p><a href="https://blog.finxter.com/author/shubham/" target="_blank" rel="noopener">~290 Python tutorials ↗</a></li>
+</ol></div>
+</section>
+
 <section class="edu" aria-labelledby="edu-h">
 <div class="edu-t"><div class="edu-k">EDUCATION · STILL ENROLLED</div><h2 id="edu-h">Three campuses, one lifelong <em>student</em></h2></div>
 <ol>
-<li><div class="campus" data-campus="school" data-island role="img" aria-label="Animation: a school building with the school crest, and a young Shubham waving with his bag on"><img src="assets/img/campus-school.webp" alt="" width="760" height="680"></div>
-<div class="edu-i"><b class="edu-n">1</b><h3>School</h3><p>Up to Class XII</p></div></li>
+<li><div class="campus" data-campus="school" data-island role="img" aria-label="Animation: a school building with the De Nobili School crest, and a young Shubham waving with his bag on"><img src="assets/img/campus-school.webp" alt="" width="760" height="680"></div>
+<div class="edu-i"><b class="edu-n">1</b><time>2000 – 2012</time><h3>School, up to Class XII</h3><p>De Nobili School, C.F.R.I</p></div></li>
 <li><div class="campus" data-campus="uem" data-island role="img" aria-label="Animation: an engineering college with the UEM logo and turning gears, and Shubham typing on a laptop"><img src="assets/img/campus-uem.webp" alt="" width="760" height="680"></div>
 <div class="edu-i"><b class="edu-n">2</b><time>2012 – 2016</time><h3>B.Tech, Computer Science and Engineering</h3><p>University of Engineering and Management, Jaipur</p></div></li>
 <li><div class="campus" data-campus="iit" data-island role="img" aria-label="Animation: a domed university building with the IIT Patna seal, and Shubham in a graduation cap"><img src="assets/img/campus-iit.webp" alt="" width="760" height="680"></div>

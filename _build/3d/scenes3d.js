@@ -110,3 +110,4 @@ export function chapter(k) {
   s.step = (dt, beat, still) => { s.time += dt; s.tick(s.time, beat); s.a.forEach(a => { a.update(dt, still); if (still) { a.hands.L.copy(a.want.L); a.hands.R.copy(a.want.R); a.update(0, true); } a.root.position.y = a.sit || a.mood !== 'joy' ? a.root.position.y : Math.abs(Math.sin(a.t * 5)) * .1; if (!a.sit && a.mood !== 'joy') a.root.position.y *= .8; }); };
   return s;
 }
+export { desk, laptop, books, plant, rack, gear, videoCam, panel, lamp, bars, icon, rbox, text };

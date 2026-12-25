@@ -1,23 +1,23 @@
-/* The meeting scheduler on the Contact page.
+/* The call request form on the Contact page. Visitors suggest a time, Shubham accepts or declines it.
 
-   ENDPOINT is the public address of the small Google Apps Script in _build/booking. While it is empty, the
-   scheduler prepares an email with the chosen time. Once it is filled in, the scheduler shows only the times
-   that are free in Google Calendar and books them with a Google Meet link.
+   ENDPOINT is the public address of the small Google Apps Script in _build/booking. While it is empty, the form
+   prepares an email with the suggested time. Once it is filled in, the request goes to Shubham with Accept and
+   Decline links, and accepting it creates the Google Meet invite.
    Nothing secret belongs in this file: everything in it can be read by any visitor. */
 (function () {
   var ENDPOINT = '';
   var EMAIL = 'shubhamsayon@gmail.com';
-  // Weekly hours in India time (day 0 is Sunday). Keep them the same as in _build/booking/Code.gs.
-  var HOURS = { days: [1, 2, 3, 4, 5], from: 18.5, to: 21.5, minutes: 30, noticeHours: 12, aheadDays: 30 };
+  // Times on offer, in the visitor's own time zone. They are suggestions, not promises: every call is confirmed by hand.
+  var CALL = { minutes: 30, first: 9, last: 20, noticeHours: 12, aheadDays: 30 };
   var TOPICS = ['A role', 'A project', 'Training or docs', 'Just a chat'];
 
   var root = document.getElementById('booking'); if (!root) return;
-  var IST = 5.5 * 3600e3, DAY = 864e5, live = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
+  var DAY = 864e5, live = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
   var mine = 'Asia/Kolkata'; try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone || mine; } catch (e) {}
   var ZONES = [['Asia/Kolkata', 'India'], ['America/New_York', 'US Eastern'], ['America/Chicago', 'US Central'], ['America/Los_Angeles', 'US Pacific'], ['Europe/London', 'London'], ['Europe/Berlin', 'Central Europe'], ['Asia/Dubai', 'Dubai'], ['Asia/Singapore', 'Singapore'], ['Australia/Sydney', 'Sydney']];
   if (mine === 'Asia/Calcutta') mine = 'Asia/Kolkata';
   if (!ZONES.some(function (z) { return z[0] === mine; })) ZONES.unshift([mine, mine.split('/').pop().replace(/_/g, ' ')]);
-  var S = { zone: mine, slots: null, month: null, day: null, slot: null, step: 'time', topic: '', name: '', email: '', note: '', busy: false, error: '', opened: Date.now() };
+  var S = { zone: mine, month: null, day: null, slot: null, step: 'time', topic: '', name: '', email: '', note: '', busy: false, error: '', opened: Date.now() };
 
   // Small helper: el('button.big', { type: 'button' }, 'text or children'). Text is always set as text, never as HTML.
   function el(tag, attrs, kids) {
@@ -33,34 +33,35 @@
   function zoneName(z) { return ZONES.filter(function (k) { return k[0] === z; })[0][1]; }
   function longDay(ms, zone) { return fmt(ms, { weekday: 'long', month: 'long', day: 'numeric' }, zone); }
 
-  function weekly() {
-    var out = [], now = Date.now(), start = Math.floor((now + IST) / DAY) * DAY - IST;
-    for (var d = 0; d <= HOURS.aheadDays; d++) {
-      var base = start + d * DAY; if (HOURS.days.indexOf(new Date(base + IST).getUTCDay()) < 0) continue;
-      for (var h = HOURS.from; h + HOURS.minutes / 60 <= HOURS.to; h += HOURS.minutes / 60) { var t = base + h * 3600e3; if (t > now + HOURS.noticeHours * 3600e3) out.push(t); }
-    }
-    return out;
+  // The moment when a clock in the chosen zone shows this day ('2027-01-15') and hour.
+  function at(day, hour) {
+    var wall = Date.parse(day + 'T' + ('0' + hour).slice(-2) + ':00:00Z'), ms = wall;
+    for (var i = 0; i < 2; i++) { var p = {}; clock.formatToParts(ms).forEach(function (x) { p[x.type] = +x.value; }); ms += wall - Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute); }
+    return ms;
   }
-  function load() {
-    if (!live) { S.slots = weekly(); return draw(); }
-    draw();
-    fetch(ENDPOINT, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.ok) throw 0; S.slots = r.slots.map(Number).filter(isFinite); draw();
-    }).catch(function () { live = false; S.slots = weekly(); draw(); });   // calendar unreachable: fall back to email
+  var clock;
+  function openDays() {
+    clock = new Intl.DateTimeFormat('en-US', { timeZone: S.zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+    var by = {}, now = Date.now(), today = Date.parse(key(now) + 'T00:00:00Z');
+    for (var d = 0; d <= CALL.aheadDays; d++) {
+      var k = new Date(today + d * DAY).toISOString().slice(0, 10), list = [];
+      for (var h = CALL.first; h <= CALL.last; h++) { var t = at(k, h); if (t > now + CALL.noticeHours * 3600e3) list.push(t); }
+      if (list.length) by[k] = list;
+    }
+    return by;
   }
 
   function summary() {
     var row = function (i, t, s) { return el('li', {}, [icon(I[i]), el('span', {}, [t, s ? el('small', {}, s) : null])]); };
     return el('div.b-sum', {}, [
-      el('div.b-k', {}, 'YOUR CALL'), el('h3', {}, '30 minutes with Shubham'),
-      el('ul', {}, [row('clock', '30 minutes'), row('video', 'Google Meet', live ? 'The link arrives by email' : 'I’ll send the link when I confirm'),
-        S.slot ? row('cal', longDay(S.slot), time(S.slot) + ' – ' + time(S.slot + HOURS.minutes * 6e4) + ', ' + zoneName(S.zone)) : row('cal', 'Pick a day and a time'),
+      el('div.b-k', {}, 'REQUEST A CALL'), el('h3', {}, '30 minutes with Shubham'),
+      el('ul', {}, [row('clock', '30 minutes'), row('video', 'Google Meet', 'The link comes when I confirm'),
+        S.slot ? row('cal', longDay(S.slot), time(S.slot) + ' – ' + time(S.slot + CALL.minutes * 6e4) + ', ' + zoneName(S.zone)) : row('cal', 'Suggest a day and a time'),
         S.slot && S.zone !== 'Asia/Kolkata' ? row('globe', time(S.slot, 'Asia/Kolkata') + ' in India', key(S.slot, 'Asia/Kolkata') !== key(S.slot) ? longDay(S.slot, 'Asia/Kolkata') : 'My side of the call') : null]),
       el('ol.b-dots', { 'aria-hidden': 'true' }, ['time', 'you', 'done'].map(function (s) { return el('li' + (s === S.step ? '.on' : ''), {}); }))]);
   }
   function calendar() {
-    var by = {}; S.slots.forEach(function (t) { var k = key(t); (by[k] = by[k] || []).push(t); });
-    var days = Object.keys(by).sort(); if (!days.length) return el('p.b-none', {}, ['No open times right now. ', el('a', { href: 'mailto:' + EMAIL }, 'Email me'), ' and we’ll find one.']);
+    var by = openDays(), days = Object.keys(by);
     if (!S.day || !by[S.day]) S.day = days[0]; if (!S.month) S.month = S.day.slice(0, 7);
     var y = +S.month.slice(0, 4), m = +S.month.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), min = days[0].slice(0, 7), max = days[days.length - 1].slice(0, 7);
     var go = function (d) { return function () { var q = new Date(Date.UTC(y, m + d, 1)); S.month = q.toISOString().slice(0, 7); S.focus = d < 0 ? 'prev' : 'next'; draw(); }; };
@@ -75,7 +76,7 @@
       el('div.b-cal', {}, [el('div.b-m', {}, [el('strong', { 'aria-live': 'polite' }, new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)),
         el('button', { type: 'button', 'aria-label': 'Previous month', disabled: S.month <= min, 'data-f': 'prev', onclick: go(-1) }, icon(I.left)), el('button', { type: 'button', 'aria-label': 'Next month', disabled: S.month >= max, 'data-f': 'next', onclick: go(1) }, icon(I.right))]),
         el('div.b-grid', {}, cells),
-        el('label.b-zone', {}, [icon(I.globe), el('span', {}, 'Times in'), el('select', { 'data-f': 'zone', onchange: function (e) { S.zone = e.target.value; S.day = S.slot ? key(S.slot) : null; S.month = null; S.focus = 'zone'; draw(); } }, ZONES.map(function (z) { return el('option', { value: z[0], selected: z[0] === S.zone }, z[1]); }))])]),
+        el('label.b-zone', {}, [icon(I.globe), el('span', {}, 'Times in'), el('select', { 'data-f': 'zone', onchange: function (e) { S.zone = e.target.value; S.slot = null; S.month = null; S.focus = 'zone'; draw(); } }, ZONES.map(function (z) { return el('option', { value: z[0], selected: z[0] === S.zone }, z[1]); }))])]),
       el('div.b-times', {}, [el('strong', {}, fmt(pick[0], { weekday: 'short', month: 'short', day: 'numeric' })),
         el('div', { role: 'group', 'aria-label': 'Times on ' + longDay(pick[0]) }, pick.map(function (t, i) { return el('button.b-t', { type: 'button', style: '--i:' + i, 'aria-pressed': String(t === S.slot), 'data-f': 't' + t, onclick: function () { S.slot = t; S.focus = 't' + t; draw(); } }, time(t)); })),
         el('button.b-go', { type: 'button', disabled: !S.slot, onclick: function () { S.step = 'you'; S.focus = 'name'; draw(); } }, 'Continue')])]);
@@ -89,20 +90,20 @@
       el('div.b-top', { role: 'group', 'aria-label': 'What is it about?' }, [el('span', {}, 'What is it about?'), el('div', {}, TOPICS.map(function (t) { return el('button', { type: 'button', 'aria-pressed': String(S.topic === t), 'data-f': t, onclick: function () { S.topic = S.topic === t ? '' : t; S.focus = t; draw(); } }, t); }))]),
       field('note', 'Anything I should know? (optional)', { area: true, at: { rows: 3, maxlength: 600 } }), trap,
       el('p.b-err', { role: 'alert' }, S.error),
-      el('button.b-go', { type: 'submit', disabled: S.busy }, S.busy ? 'Booking…' : live ? 'Schedule the meeting' : 'Write the request email'),
+      el('button.b-go', { type: 'submit', disabled: S.busy }, S.busy ? 'Sending…' : live ? 'Send the request' : 'Write the request email'),
       el('p.b-fine', {}, live ? 'Your details are used only to arrange this call.' : 'This opens your email app with everything filled in. Nothing is sent until you press Send there.')]);
   }
   function letter() {
     var when = longDay(S.slot) + ', ' + time(S.slot) + ' (' + zoneName(S.zone) + ')', ind = longDay(S.slot, 'Asia/Kolkata') + ', ' + time(S.slot, 'Asia/Kolkata') + ' India time';
-    return { subject: 'Meeting request: ' + ind, body: ['Hi Shubham,', '', 'I’d like to book a 30-minute Google Meet call.', '', 'When: ' + when, S.zone === 'Asia/Kolkata' ? null : 'In India: ' + ind, S.topic ? 'About: ' + S.topic : null, S.note.trim() ? 'Note: ' + S.note.trim() : null, '', S.name.trim(), S.email.trim()].filter(function (l) { return l !== null; }).join('\r\n') };
+    return { subject: 'Call request: ' + ind, body: ['Hi Shubham,', '', 'Could we have a 30-minute Google Meet call?', '', 'When: ' + when, S.zone === 'Asia/Kolkata' ? null : 'In India: ' + ind, S.topic ? 'About: ' + S.topic : null, S.note.trim() ? 'Note: ' + S.note.trim() : null, '', S.name.trim(), S.email.trim()].filter(function (l) { return l !== null; }).join('\r\n') };
   }
   function done() {
     var L = letter(), link = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(L.subject) + '&body=' + encodeURIComponent(L.body), copy;
-    return el('div.b-done', { tabindex: '-1', 'data-f': 'done' }, [el('span.b-tick', {}, icon(I.tick)), el('h3', {}, S.booked ? 'You’re booked!' : 'Almost there: press Send'),
-      el('p', {}, S.booked ? 'A calendar invite with the Google Meet link is on its way to ' + S.email.trim() + '.' : 'Your email app should be open with the request ready. Once you send it, I’ll reply with a Google Meet invite.'),
-      el('div', {}, [S.booked ? null : el('a.b-go', { href: link }, 'Open the email again'),
-        S.booked ? null : (copy = el('button.b-alt', { type: 'button', onclick: function () { navigator.clipboard.writeText('To: ' + EMAIL + '\n' + L.subject + '\n\n' + L.body).then(function () { copy.textContent = 'Copied ✓'; }, function () { copy.textContent = 'Email ' + EMAIL; }); } }, 'Copy the request')),
-        el('button.b-alt', { type: 'button', onclick: function () { S.step = 'time'; S.slot = null; S.booked = false; draw(); } }, 'Pick another time')])]);
+    return el('div.b-done', { tabindex: '-1', 'data-f': 'done' }, [el('span.b-tick', {}, icon(I.tick)), el('h3', {}, S.sent ? 'Request sent' : 'Almost there: press Send'),
+      el('p', {}, S.sent ? 'I’ll check my calendar and reply to ' + S.email.trim() + ' with a Google Meet invite, or let you know if that time doesn’t work.' : 'Your email app should be open with the request ready. Once you send it, I’ll check my calendar and reply with a Google Meet invite or another time.'),
+      el('div', {}, [S.sent ? null : el('a.b-go', { href: link }, 'Open the email again'),
+        S.sent ? null : (copy = el('button.b-alt', { type: 'button', onclick: function () { navigator.clipboard.writeText('To: ' + EMAIL + '\n' + L.subject + '\n\n' + L.body).then(function () { copy.textContent = 'Copied ✓'; }, function () { copy.textContent = 'Email ' + EMAIL; }); } }, 'Copy the request')),
+        el('button.b-alt', { type: 'button', onclick: function () { S.step = 'time'; S.slot = null; S.sent = false; draw(); } }, 'Pick another time')])]);
   }
   function fail(msg, focus) { S.error = msg; S.focus = focus; S.busy = false; draw(); }
   function submit(trap) {
@@ -114,15 +115,14 @@
     // Sent as plain text so that the browser needs no extra permission request, which Apps Script cannot answer.
     fetch(ENDPOINT, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ start: S.slot, name: S.name.trim(), email: S.email.trim(), topic: S.topic, note: S.note.trim(), zone: S.zone, website: trap, took: Date.now() - S.opened }) })
       .then(function (r) { return r.json(); }).then(function (r) {
-        S.busy = false; if (r.ok) { S.booked = true; S.step = 'done'; S.focus = 'done'; S.slots = S.slots.filter(function (t) { return t !== S.slot; }); return draw(); }
-        if (r.error === 'taken') { S.slots = S.slots.filter(function (t) { return t !== S.slot; }); S.slot = null; S.step = 'time'; return draw(); }
+        S.busy = false; if (r.ok) { S.sent = true; S.step = 'done'; S.focus = 'done'; return draw(); }
         fail(r.error === 'busy' ? 'Lots of requests today. Please email me instead.' : 'That didn’t go through. Please check the details or email me.', 'name');
-      }).catch(function () { fail('I couldn’t confirm the booking. If no invite reaches you in a few minutes, please email me.', 'name'); });
+      }).catch(function () { fail('I couldn’t confirm that your request was sent. Please email me instead.', 'name'); });
   }
   function draw() {
-    var main = !S.slots ? el('p.b-none', { role: 'status' }, 'Looking for open times…') : S.step === 'you' ? form() : S.step === 'done' ? done() : calendar();
+    var main = S.step === 'you' ? form() : S.step === 'done' ? done() : calendar();
     root.textContent = ''; root.append(el('div.b-wrap', {}, [summary(), el('div.b-main', {}, main)]));
     if (S.focus) { var f = [].filter.call(root.querySelectorAll('[data-f]'), function (n) { return n.dataset.f === S.focus; })[0]; S.focus = null; if (f && !f.disabled) f.focus({ preventScroll: true }); }
   }
-  load();
+  draw();
 })();
