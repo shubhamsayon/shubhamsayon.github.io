@@ -11,7 +11,10 @@ class Component extends DCLogic {
   renderVals() {
     const full = 'Hi, I’m Shubham.';
     return { ...this.themeVals(),
-      typed: full.slice(0, this.state.n)
+      typed: full.slice(0, this.state.n),
+      poster: !this.state.play, playing: !!this.state.play,
+      // YouTube loads only after a click. Copies opened from a folder use the plain link, as YouTube refuses to play there.
+      playIntro: (e) => { if (location.protocol === 'file:' || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); this.setState({ play: true }); const f = document.getElementById('intro-frame'); if (f) f.focus(); }
     };
   }
 }

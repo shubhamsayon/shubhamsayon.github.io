@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8UX/b8zl/XUykMbsE+XbUk8vUAzG9cvTVNZ/Z2oPMDs=' 'sha256-A7zpTjeJYHAKjZP3GtlZDNLNlNY9MXlVipFoFu/BPUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8UX/b8zl/XUykMbsE+XbUk8vUAzG9cvTVNZ/Z2oPMDs=' 'sha256-A7zpTjeJYHAKjZP3GtlZDNLNlNY9MXlVipFoFu/BPUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>About me · Shubham Sayon</title>
 <meta name="description" content="Developer educator in Kolkata, India. My path from IT support to developer education, and where I studied.">
@@ -48,6 +48,13 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 .bob{animation:bob 3.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.intro{flex:3 1 460px;min-width:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;background:#17456B}
+.intro a,.intro img,.intro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.intro a:focus-visible{outline-offset:-5px;border-radius:16px}
+.intro-p{position:absolute;left:23%;top:80%;transform:translate(-50%,-50%)}
+.intro-p i{width:68px;height:68px;border-radius:50%;background:#E07820;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(8,20,34,.4)}
+.intro-d{position:absolute;right:12px;bottom:12px;background:rgba(13,31,51,.86);color:#fff;font:600 12.5px 'Open Sans',sans-serif;padding:4px 8px;border-radius:6px}
+@media (max-width:520px){.intro{flex-basis:100%}.intro-p i{width:48px;height:48px}.intro-p svg{width:19px;height:19px}}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
 .hobby{width:100%;max-width:200px;aspect-ratio:8/7}.hobby img,.hobby canvas{display:block;width:100%;height:100%}
@@ -134,16 +141,14 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </section>
 
 <section aria-label="Intro video" style="margin-top:40px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:var(--surface);border-radius:22px;padding:24px">
-<div style="--surface:#fff;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B;flex:3 1 460px;min-width:0;aspect-ratio:16/9;border-radius:16px;background:var(--panel);border:2px dashed var(--panel-line);box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--panel-mute);text-align:center">
-<span style="position:absolute;left:16px;top:14px;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">INTRO · ~1:00</span>
-<button class="pulse" aria-label="Play intro video" style="width:68px;height:68px;border-radius:50%;border:none;background:#E07820;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></button>
-<span style="color:var(--panel-ink);font-weight:600">My intro video is on its way</span>
-<span style="font-size:13px">Check back soon. Until then, my journey is one click away.</span>
+<div class="intro">
+<a href="https://youtu.be/aPEVrLxHpQc" target="_blank" rel="noopener" aria-label="Play the intro video, 1 minute 31 seconds"><img src="assets/img/intro-video.webp" alt="" width="1280" height="720"><span class="intro-p"><i class="pulse"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></i></span><span class="intro-d">1:31</span></a>
+
 </div>
 <div style="flex:2 1 260px;min-width:0">
 <div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--acc)">INTRO VIDEO</div>
-<h2 style="font-family:Montserrat,sans-serif;font-size:22.5px;margin:8px 0 10px">Meet me in a minute</h2>
-<p style="margin:0;color:var(--muted);line-height:1.6">A one-minute hello: who I am, what I build and how I teach.</p>
+<h2 style="font-family:Montserrat,sans-serif;font-size:22.5px;margin:8px 0 10px">Meet me in 90 seconds</h2>
+<p style="margin:0;color:var(--muted);line-height:1.6">A quick hello: who I am, what I build and how I teach.</p>
 <a href="journey.html" style="display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:#E07820;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>My Journey</a>
 </div>
 </section>
@@ -264,16 +269,14 @@ a{color:var(--ink)}a:hover{color:var(--acc)}
 </section>
 
 <section aria-label="Intro video" style="margin-top:40px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:var(--surface);border-radius:22px;padding:24px">
-<div style="--surface:#fff;--ink:#12293E;--on-ink:#fff;--muted:#42607C;--muted2:#4A657F;--body:#2C4459;--chip:#DEE9EF;--chip2:#F5F8FA;--line:#E3EAEF;--line2:#BDD3DD;--tint:#FEF6EE;--acc:#AD540B;flex:3 1 460px;min-width:0;aspect-ratio:16/9;border-radius:16px;background:var(--panel);border:2px dashed var(--panel-line);box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--panel-mute);text-align:center">
-<span style="position:absolute;left:16px;top:14px;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--panel-acc)">INTRO · ~1:00</span>
-<button class="pulse" aria-label="Play intro video" style="width:68px;height:68px;border-radius:50%;border:none;background:#E07820;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></button>
-<span style="color:var(--panel-ink);font-weight:600">My intro video is on its way</span>
-<span style="font-size:13px">Check back soon. Until then, my journey is one click away.</span>
+<div class="intro">
+<sc-if value="{{ poster }}"><a href="https://youtu.be/aPEVrLxHpQc" target="_blank" rel="noopener" onClick="{{ playIntro }}" aria-label="Play the intro video, 1 minute 31 seconds"><img src="assets/img/intro-video.webp" alt="" width="1280" height="720"><span class="intro-p"><i class="pulse"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"></path></svg></i></span><span class="intro-d">1:31</span></a></sc-if>
+<sc-if value="{{ playing }}"><iframe id="intro-frame" src="https://www.youtube-nocookie.com/embed/aPEVrLxHpQc?autoplay=1&amp;rel=0&amp;playsinline=1" title="Intro video: Hi, I'm Shubham" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></sc-if>
 </div>
 <div style="flex:2 1 260px;min-width:0">
 <div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--acc)">INTRO VIDEO</div>
-<h2 style="font-family:Montserrat,sans-serif;font-size:22.5px;margin:8px 0 10px">Meet me in a minute</h2>
-<p style="margin:0;color:var(--muted);line-height:1.6">A one-minute hello: who I am, what I build and how I teach.</p>
+<h2 style="font-family:Montserrat,sans-serif;font-size:22.5px;margin:8px 0 10px">Meet me in 90 seconds</h2>
+<p style="margin:0;color:var(--muted);line-height:1.6">A quick hello: who I am, what I build and how I teach.</p>
 <a href="journey.html" style="display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:#E07820;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>My Journey</a>
 </div>
 </section>
